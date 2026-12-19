@@ -5,14 +5,6 @@ Les énergies propres remplacent-elles le fossile, ou s'y ajoutent-elles ? Un r�
 Projet de Data Visualisation, M2, Université Lyon 1, 2026-2027.
 Groupe 14 : Mohamed Nour Ben Salah, Nour Ben Mansour, Wissal Oueslati.
 
-## Voir la page
-
-```
-python -m http.server 8000
-```
-
-Puis ouvrir http://localhost:8000. Ouvrir `index.html` par un double-clic ne suffit pas : le navigateur bloque le chargement des données.
-
 ## Organisation
 
 | Scène | Code | Données |
