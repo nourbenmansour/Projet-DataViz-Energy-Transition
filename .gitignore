@@ -1,0 +1,5 @@
+# Données brutes : à régénérer avec scripts/telecharger_donnees.py
+data/raw/
+data/*.xlsx
+~$*
+__pycache__/

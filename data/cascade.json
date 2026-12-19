@@ -1,0 +1,211 @@
+{
+ "debut": 2015,
+ "fin": 2024,
+ "unite": "TWh",
+ "regions": {
+  "monde": {
+   "2015": {
+    "charbon": 43691.9,
+    "petrole": 51280.7,
+    "gaz": 34704.5,
+    "nucleaire": 7805.6,
+    "hydraulique": 3880.1,
+    "eolien": 832.1,
+    "solaire": 256.5,
+    "autres": 3048.2
+   },
+   "2016": {
+    "charbon": 42718.6,
+    "petrole": 52248.4,
+    "gaz": 35551.7,
+    "nucleaire": 7921.4,
+    "hydraulique": 4017.6,
+    "eolien": 962.9,
+    "solaire": 328.3,
+    "autres": 3144.5
+   },
+   "2017": {
+    "charbon": 43126.9,
+    "petrole": 53143.0,
+    "gaz": 36561.1,
+    "nucleaire": 7990.9,
+    "hydraulique": 4069.6,
+    "eolien": 1142.5,
+    "solaire": 444.9,
+    "autres": 3248.5
+   },
+   "2018": {
+    "charbon": 43898.1,
+    "petrole": 53727.5,
+    "gaz": 38287.6,
+    "nucleaire": 8181.0,
+    "hydraulique": 4189.5,
+    "eolien": 1271.4,
+    "solaire": 575.8,
+    "autres": 3487.2
+   },
+   "2019": {
+    "charbon": 43411.9,
+    "petrole": 53768.0,
+    "gaz": 39041.2,
+    "nucleaire": 8475.1,
+    "hydraulique": 4243.6,
+    "eolien": 1422.4,
+    "solaire": 708.1,
+    "autres": 3654.2
+   },
+   "2020": {
+    "charbon": 41866.8,
+    "petrole": 48859.2,
+    "gaz": 38693.1,
+    "nucleaire": 8155.2,
+    "hydraulique": 4357.9,
+    "eolien": 1596.2,
+    "solaire": 861.1,
+    "autres": 3693.2
+   },
+   "2021": {
+    "charbon": 44228.8,
+    "petrole": 51643.2,
+    "gaz": 40232.6,
+    "nucleaire": 8493.0,
+    "hydraulique": 4290.4,
+    "eolien": 1862.5,
+    "solaire": 1060.8,
+    "autres": 3864.9
+   },
+   "2022": {
+    "charbon": 44745.1,
+    "petrole": 53404.7,
+    "gaz": 40039.5,
+    "nucleaire": 8122.4,
+    "hydraulique": 4336.3,
+    "eolien": 2109.3,
+    "solaire": 1337.6,
+    "autres": 3970.2
+   },
+   "2023": {
+    "charbon": 45500.5,
+    "petrole": 54656.5,
+    "gaz": 40152.3,
+    "nucleaire": 8293.0,
+    "hydraulique": 4264.9,
+    "eolien": 2322.4,
+    "solaire": 1678.0,
+    "autres": 4125.9
+   },
+   "2024": {
+    "charbon": 45930.9,
+    "petrole": 55289.0,
+    "gaz": 41312.5,
+    "nucleaire": 8531.2,
+    "hydraulique": 4473.1,
+    "eolien": 2515.0,
+    "solaire": 2166.9,
+    "autres": 4275.0
+   }
+  },
+  "ue": {
+   "2015": {
+    "charbon": 2774.7,
+    "petrole": 6257.6,
+    "gaz": 3467.6,
+    "nucleaire": 2384.2,
+    "hydraulique": 335.0,
+    "eolien": 263.7,
+    "solaire": 99.7,
+    "autres": 673.9
+   },
+   "2016": {
+    "charbon": 2662.8,
+    "petrole": 6344.8,
+    "gaz": 3686.2,
+    "nucleaire": 2327.1,
+    "hydraulique": 344.8,
+    "eolien": 267.3,
+    "solaire": 100.0,
+    "autres": 678.2
+   },
+   "2017": {
+    "charbon": 2630.3,
+    "petrole": 6544.6,
+    "gaz": 3859.3,
+    "nucleaire": 2301.4,
+    "hydraulique": 293.2,
+    "eolien": 312.9,
+    "solaire": 106.0,
+    "autres": 695.7
+   },
+   "2018": {
+    "charbon": 2521.7,
+    "petrole": 6491.9,
+    "gaz": 3786.7,
+    "nucleaire": 2308.9,
+    "hydraulique": 343.1,
+    "eolien": 321.3,
+    "solaire": 113.6,
+    "autres": 719.9
+   },
+   "2019": {
+    "charbon": 2031.4,
+    "petrole": 6495.7,
+    "gaz": 3925.0,
+    "nucleaire": 2319.0,
+    "hydraulique": 317.6,
+    "eolien": 365.4,
+    "solaire": 123.9,
+    "autres": 739.9
+   },
+   "2020": {
+    "charbon": 1674.3,
+    "petrole": 5665.4,
+    "gaz": 3799.6,
+    "nucleaire": 2071.3,
+    "hydraulique": 346.2,
+    "eolien": 398.7,
+    "solaire": 144.2,
+    "autres": 749.8
+   },
+   "2021": {
+    "charbon": 1914.1,
+    "petrole": 5962.7,
+    "gaz": 3969.6,
+    "nucleaire": 2217.3,
+    "hydraulique": 347.3,
+    "eolien": 389.5,
+    "solaire": 163.7,
+    "autres": 787.0
+   },
+   "2022": {
+    "charbon": 1912.3,
+    "petrole": 6160.2,
+    "gaz": 3416.9,
+    "nucleaire": 1846.2,
+    "hydraulique": 274.8,
+    "eolien": 421.8,
+    "solaire": 210.0,
+    "autres": 774.1
+   },
+   "2023": {
+    "charbon": 1484.2,
+    "petrole": 5997.1,
+    "gaz": 3169.4,
+    "nucleaire": 1877.6,
+    "hydraulique": 328.1,
+    "eolien": 480.2,
+    "solaire": 253.5,
+    "autres": 735.3
+   },
+   "2024": {
+    "charbon": 1320.3,
+    "petrole": 6101.1,
+    "gaz": 3195.2,
+    "nucleaire": 1968.3,
+    "hydraulique": 367.5,
+    "eolien": 490.7,
+    "solaire": 308.4,
+    "autres": 720.1
+   }
+  }
+ }
+}
