@@ -3,6 +3,8 @@ import { creerCarte } from "./js/carte.js";
 import { creerCascade } from "./js/cascade.js";
 import { creerFiche } from "./js/fiche.js";
 import { creerImportations } from "./js/importations.js";
+import { creerNuage } from "./js/nuage.js";
+import { creerPic } from "./js/pic.js";
 
 const BAS_CARBONE = ["nucleaire", "hydraulique", "eolien", "solaire", "autres"];
 
@@ -23,6 +25,19 @@ const ETAPES = {
   "cascade-5": { region: "ue", annee: 2024, visibles: 9, accent: ["nucleaire", "eolien", "solaire"] },
   "cascade-6": { region: "ue", annee: 2024, visibles: 9 },
 
+  "nuage-1": { region: "monde", annee: 2015 },
+  "nuage-2": { region: "monde", lire: true, accent: ["CHN", "IND", "IDN", "VNM"] },
+  "nuage-3": { region: "monde", annee: 2024, accent: ["GBR", "JPN", "DEU", "BRA"] },
+  "nuage-4": { region: "monde", annee: 2024, accent: ["USA"] },
+  "nuage-5": { region: "ue", lire: true, accent: ["EST", "DNK", "PRT", "HRV"] },
+  "nuage-6": { region: "ue", annee: 2024, accent: ["DEU", "FRA"] },
+
+  "pic-1": { region: "monde", annee: 1990, accent: ["RUS"] },
+  "pic-2": { region: "monde", lire: true, depuis: 1990, accent: ["USA", "JPN", "BRA", "CAN", "KOR"] },
+  "pic-3": { region: "monde", annee: 2024, accent: ["MONDE", "CHN", "IND", "IRN", "SAU", "IDN"] },
+  "pic-4": { region: "ue", lire: true, accent: ["UE27", "DEU", "FRA"] },
+  "pic-5": { region: "ue", annee: 2024, accent: ["ESP", "BEL", "NLD"] },
+
   "bulles-1": { region: "monde", annee: 1990, accent: ["USA", "CHN", "IND"] },
   "bulles-2": { region: "monde", lire: true, accent: ["CHN", "IND"] },
   "bulles-3": { region: "monde", annee: 2024, accent: ["USA", "CHN", "FRA"] },
@@ -38,15 +53,17 @@ const ETAPES = {
   "importations-6": { region: "ue", mesure: "conso", accent: ["UE27"] },
 };
 
-const [carte, cascade, bulles, importations] = await Promise.all([
+const [carte, cascade, nuage, pic, bulles, importations] = await Promise.all([
   Promise.all(["carte", "frontieres-50m", "frontieres-110m"].map((f) => d3.json(`data/${f}.json`)))
     .then((fichiers) => creerCarte(...fichiers)),
   d3.json("data/cascade.json").then(creerCascade),
+  d3.json("data/nuage.json").then(creerNuage),
+  d3.json("data/pic.json").then(creerPic),
   d3.json("data/bulles.json").then(creerBulles),
   d3.json("data/importations.json").then(creerImportations),
   d3.json("data/fiches.json").then(creerFiche),
 ]);
-const SCENES = { carte, cascade, bulles, importations };
+const SCENES = { carte, cascade, nuage, pic, bulles, importations };
 
 const etapes = document.querySelectorAll(".etape");
 const etroit = matchMedia("(max-width: 860px)");

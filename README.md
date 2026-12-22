@@ -11,6 +11,8 @@ Groupe 14 : Mohamed Nour Ben Salah, Nour Ben Mansour, Wissal Oueslati.
 |---|---|---|
 | Carte de l'électricité bas-carbone | `js/carte.js` | `data/carte.json`, `data/frontieres-*.json` |
 | Qui remplace qui ? | `js/cascade.js` | `data/cascade.json` |
+| Pays par pays : remplacer ou ajouter ? | `js/nuage.js` | `data/nuage.json` |
+| Qui a passé son pic ? | `js/pic.js` | `data/pic.json` |
 | Plus riche, donc plus polluant ? | `js/bulles.js` | `data/bulles.json` |
 | L'envers du décor | `js/importations.js` | `data/importations.json` |
 | Et votre pays ? | `js/fiche.js` | `data/fiches.json` |
@@ -27,9 +29,10 @@ python scripts/preparer_cascade.py
 python scripts/preparer_carte.py
 python scripts/preparer_bulles.py
 python scripts/preparer_fin.py
+python scripts/preparer_pays.py
 ```
 
-`preparer_carte.py` passe avant les deux derniers, qui reprennent ses noms de pays. Les sources peuvent être mises à jour : après un nouveau téléchargement, vérifier les chiffres cités dans `index.html` avec ceux qu'affichent les scripts.
+`preparer_carte.py` passe avant les trois derniers, qui reprennent ses noms de pays. Les sources peuvent être mises à jour : après un nouveau téléchargement, vérifier les chiffres cités dans `index.html` avec ceux qu'affichent les scripts.
 
 ## Sources
 

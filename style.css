@@ -214,3 +214,42 @@ footer p { max-width: 68ch; font-size: .95rem; color: var(--encre-2); }
   .fiche-choix select { flex: 1; min-width: 10rem; }
 }
 .note { max-width: 68ch; margin-top: 2rem; font-size: .9rem; color: var(--encre-2); }
+
+/* Remplacer ou ajouter, pays par pays */
+.zone rect { opacity: .07; }
+.zone.ajout rect { fill: var(--fossile); }
+.zone.remplacement rect { fill: var(--bas-carbone); }
+.zone.stable rect { fill: var(--autres); opacity: .12; }
+.zone text { font-size: 13px; font-weight: 600; fill: var(--encre-2); }
+.point { fill-opacity: .75; stroke: #fff; stroke-width: 1; transition: opacity .3s; }
+.point.ajout { fill: var(--fossile); }
+.point.remplacement { fill: var(--bas-carbone); }
+.point.stable { fill: var(--autres); }
+.point.reference { fill-opacity: .2; stroke: var(--encre); stroke-width: 2; }
+.point.survol { stroke: var(--encre); stroke-width: 2; }
+.nom-pays.reference { font-weight: 700; }
+.bilan i.rond.ajout { background: var(--fossile); }
+.bilan i.rond.remplacement { background: var(--bas-carbone); }
+.bilan i.rond.stable { background: var(--autres); }
+
+/* Qui a passé son pic ? */
+.panneau { transition: opacity .3s; }
+.panneau.attenue { opacity: .4; }
+.panneau .plafond { stroke: var(--trait); stroke-dasharray: 3 3; }
+.panneau .sol { stroke: var(--encre-2); }
+.titre-panneau { font-size: 14px; font-weight: 600; fill: var(--encre); }
+.panneau.reference .titre-panneau { font-weight: 800; }
+.statut { font-size: 12px; fill: var(--encre-2); font-variant-numeric: tabular-nums; }
+.courbe-fossile { fill: none; stroke: var(--fossile); stroke-width: 2; stroke-linejoin: round; }
+.record { fill: var(--fossile); stroke: var(--fond); stroke-width: 1.5; }
+.record.passe { fill: var(--encre); }
+.bilan i.trait-fossile { height: 3px; border-radius: 0; background: var(--fossile); vertical-align: middle; }
+.bilan i.rond.record { background: var(--encre); }
+.bilan i.rond.record-actuel { background: var(--fossile); }
+
+@media (max-width: 860px) {
+  #nuage .graphique, #pic .graphique { height: 72vh; height: 72svh; }
+  .zone text { font-size: 11px; }
+  .titre-panneau { font-size: 12px; }
+  .statut { font-size: 10.5px; }
+}

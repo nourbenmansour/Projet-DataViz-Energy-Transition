@@ -149,6 +149,122 @@
       </details>
     </section>
 
+    <section class="scene" id="nuage" aria-labelledby="nuage-titre">
+      <h2 id="nuage-titre">Pays par pays : remplacer ou ajouter&nbsp;?</h2>
+      <p class="chapo">Chaque bulle est un pays, et sa taille suit l'énergie qu'il consomme. En 2015, toutes partent du centre. Une bulle qui descend brûle moins de fossile : le pays remplace. Une bulle qui monte en brûle plus : il ajoute.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="nuage-1">
+            <h3>En 2015, tout le monde part de zéro</h3>
+            <p>Voici les 30 pays qui consomment le plus d'énergie. Vers la droite, le bas-carbone progresse. Vers le bas, le fossile recule. Pour comparer, les deux sont mesurés par rapport à toute l'énergie consommée en 2015.</p>
+          </article>
+          <article class="etape" id="nuage-2">
+            <h3>Beaucoup montent</h3>
+            <p>Le Viêt Nam, l'Indonésie, l'Inde et la Chine ajoutent du bas-carbone, mais surtout du fossile. En Chine, le fossile ajouté équivaut à <strong>25&nbsp;%</strong> de l'énergie de 2015, le bas-carbone à 9&nbsp;%.</p>
+          </article>
+          <article class="etape" id="nuage-3">
+            <h3>D'autres descendent</h3>
+            <p>Le Royaume-Uni, le Japon et l'Allemagne brûlent environ un cinquième de fossile en moins. Le Brésil fait les deux à la fois : <strong>moins de fossile, plus de bas-carbone</strong>.</p>
+          </article>
+          <article class="etape" id="nuage-4">
+            <h3>Le compte n'y est pas</h3>
+            <p>Sur 30 pays, <strong>12 remplacent</strong>, 13 ajoutent et 5, dont les États-Unis, bougent à peine. Le monde entier monte : il ajoute l'équivalent de 9&nbsp;% de son énergie de 2015 en fossile, et seulement 4&nbsp;% en bas-carbone.</p>
+          </article>
+          <article class="etape" id="nuage-5">
+            <h3>En Europe, presque tout descend</h3>
+            <p><strong>24 pays sur 25</strong> brûlent moins de fossile qu'en 2015. Seule la Croatie en ajoute. L'Estonie, le Danemark et le Portugal en retirent plus d'un cinquième.</p>
+          </article>
+          <article class="etape" id="nuage-6">
+            <h3>Mais pas toujours vers la droite</h3>
+            <p>L'Union retire l'équivalent de 12&nbsp;% de son énergie de 2015 en fossile, mais n'ajoute <strong>même pas 1&nbsp;%</strong> en bas-carbone. Le solaire et l'éolien compensent à peine la baisse du nucléaire, en Allemagne et en France notamment.</p>
+            <p>La place laissée par le fossile vient donc surtout d'une consommation en baisse.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="nuage-lieu"></p>
+            <p class="bilan"><span><i class="rond remplacement"></i>Remplacement</span><span><i class="rond stable"></i>Stable</span><span><i class="rond ajout"></i>Ajout</span></p>
+          </div>
+          <div class="toile" id="nuage-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="nuage-lecture">Lire depuis 2015</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="nuage-annee" min="2015" max="2024" step="1" value="2024">
+              <output id="nuage-annee-texte" for="nuage-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="nuage-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="pic" aria-labelledby="pic-titre">
+      <h2 id="pic-titre">Qui a passé son pic&nbsp;?</h2>
+      <p class="chapo">Pour remplacer le fossile, il faut d'abord qu'il arrête de monter. Chaque courbe montre la consommation fossile d'un pays, en % de son record. Le point suit ce record : s'il s'arrête alors que la courbe continue, le pic est passé.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="pic-1">
+            <h3>En 1990, presque tout monte</h3>
+            <p>La Russie vient d'atteindre son record, en 1989. Partout ailleurs, la consommation fossile continue de grimper.</p>
+          </article>
+          <article class="etape" id="pic-2">
+            <h3>Les premiers pays s'arrêtent</h3>
+            <p>Les États-Unis passent leur pic en <strong>2007</strong>, le Japon en 2012, le Brésil en 2014, le Canada et la Corée du Sud en 2018.</p>
+          </article>
+          <article class="etape" id="pic-3">
+            <h3>D'autres sont encore au sommet</h3>
+            <p>La Chine, l'Inde, l'Iran, l'Arabie saoudite et l'Indonésie battent leur record en 2024. Le monde aussi : il n'a <strong>jamais brûlé autant</strong> de fossile.</p>
+          </article>
+          <article class="etape" id="pic-4">
+            <h3>L'Europe a passé le sien dès 1979</h3>
+            <p>L'Union, l'Allemagne et la France atteignent leur record la même année. En 2024, l'Union consomme <strong>30&nbsp;%</strong> de fossile en moins, l'Allemagne et la France plus de 40&nbsp;% en moins.</p>
+          </article>
+          <article class="etape" id="pic-5">
+            <h3>Tous les pays l'ont franchi</h3>
+            <p>Les 25 pays avec des données ont passé leur pic. Parmi les derniers : l'Espagne en 2007, la Belgique en 2008 et, plus tard que tous, les <strong>Pays-Bas en 2010</strong>.</p>
+            <p>Le pic est franchi, mais la descente reste lente : il reste 70&nbsp;% du record.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="pic-lieu"></p>
+            <p class="bilan"><span><i class="trait-fossile"></i>Consommation fossile, en % du record</span><span><i class="rond record-actuel"></i>Record récent</span><span><i class="rond record"></i>Pic passé</span></p>
+          </div>
+          <div class="toile" id="pic-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="pic-lecture">Lire depuis 1965</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="pic-annee" min="1965" max="2024" step="1" value="2024">
+              <output id="pic-annee-texte" for="pic-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="pic-tableau"></table></div>
+      </details>
+    </section>
+
     <section class="scene" id="bulles" aria-labelledby="bulles-titre">
       <h2 id="bulles-titre">Plus riche, donc plus polluant ?</h2>
       <p class="chapo">Chaque bulle est un pays, et sa taille suit sa population. Plus elle est à droite, plus ses habitants sont riches. Plus elle est haute, plus ils émettent de CO₂.</p>
@@ -303,10 +419,12 @@
         <div>
           <h3>Dans le monde, ajouter</h3>
           <p>Depuis 2015, le bas-carbone n'a couvert qu'un tiers de l'énergie supplémentaire. Le charbon, le pétrole et le gaz ont tous augmenté.</p>
+          <p>Parmi les 30 plus gros consommateurs, <strong>13 ajoutent encore du fossile</strong>, dont la Chine et l'Inde, et le monde bat son record en 2024. Le pic mondial n'est pas encore passé.</p>
         </div>
         <div>
           <h3>Dans l'Union européenne, commencer à remplacer</h3>
           <p>Le fossile recule, et l'électricité est bas-carbone à 71&nbsp;%. Mais le bas-carbone ne couvre que 27&nbsp;% de toute l'énergie, et une partie du CO₂ consommé est émise ailleurs.</p>
+          <p>24 pays sur 25 brûlent moins de fossile qu'en 2015. L'Union a passé son pic dès 1979, mais n'en est qu'à <strong>−30&nbsp;%</strong> : la descente reste lente.</p>
         </div>
       </div>
       <p class="transition-recit">La prochaine fois qu'une énergie propre bat un record, posez la question qui compte : de combien le fossile a-t-il baissé&nbsp;?</p>
@@ -319,6 +437,7 @@
     <p>Le bas-carbone réunit les renouvelables et le nucléaire. « Autres » regroupe les biocarburants, la biomasse, la géothermie et les petites filières.</p>
     <p>Sur la carte, un pays hachuré n'a pas de donnée pour l'année choisie : c'est le cas de l'Ukraine après 2022. Les chiffres des petits pays reposent parfois sur de très faibles volumes. Les frontières viennent de Natural Earth, sauf la Crimée, rattachée ici à l'Ukraine comme à l'ONU.</p>
     <p>Le graphique en bulles montre les pays de plus d'un million d'habitants, plus le Luxembourg et Malte. Le Koweït et le Qatar sortent du cadre certaines années. Quelques pays manquent faute de PIB publié, dont Taïwan, le Venezuela et Cuba. Le PIB est en dollars internationaux de 2021, corrigé de l'inflation et des prix de chaque pays.</p>
+    <p>Dans « Remplacer ou ajouter », un pays est stable si son fossile varie de moins de 2&nbsp;% de son énergie de 2015. Chypre et Malte manquent, faute de données complètes. Dans « Qui a passé son pic », les séries commencent en 1965, et seulement en 1985 pour certains pays, comme la Russie et la Suède : leur vrai record peut être plus ancien. Un record atteint dans les deux dernières années compte comme « pas encore de pic ».</p>
     <p>Le CO₂ « avec les échanges » ajoute les émissions liées aux importations et retire celles des exportations. C'est une estimation, moins précise que le CO₂ émis sur place, surtout pour les petits pays très commerçants comme Malte. Les émissions comptées sont celles des énergies fossiles et de l'industrie, sans la déforestation.</p>
     <p>Source : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026) ; électricité : Ember et Energy Institute ; CO₂ : Global Carbon Project ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a>.</p>
   </footer>
