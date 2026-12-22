@@ -26,6 +26,15 @@ Réponse courte : dans le monde, le bas-carbone s'ajoute ; dans l'Union europée
 
 Le site est statique : du HTML, du CSS et du JavaScript avec [D3](https://d3js.org/), sans étape de construction. D3 et topojson-client sont copiés dans `lib/`.
 
+## Touche d'IA
+
+Un assistant d'IA générative a aidé à améliorer deux aspects de la page :
+
+- **la structure** : l'ordre des scènes, le découpage du récit en étapes et la façon d'enchaîner le monde et l'Union européenne ;
+- **les animations** : les transitions entre les états de chaque graphique, le passage d'une année à l'autre et le changement d'échelle.
+
+La question, le choix des données et les chiffres cités sont ceux du groupe, qui a relu et vérifié le résultat.
+
 ## Organisation
 
 | Scène | Code | Données |
