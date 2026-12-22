@@ -253,3 +253,32 @@ footer p { max-width: 68ch; font-size: .95rem; color: var(--encre-2); }
   .titre-panneau { font-size: 12px; }
   .statut { font-size: 10.5px; }
 }
+
+/* D'où vient l'énergie ? */
+.ligne-dep { transition: opacity .3s; }
+.ligne-dep.attenue { opacity: .35; }
+.ligne-dep:focus { outline: none; }
+.ligne-dep:focus-visible .cible { stroke: var(--encre); stroke-width: 2; }
+.ligne-dep.reference .nom, .ligne-dep.reference .valeur { font-weight: 650; }
+.part.importe { fill: var(--fossile); }
+.part.local { fill: #d9ab83; }
+.part.propre { fill: var(--bas-carbone); }
+.bilan i.importe-cle { background: var(--fossile); }
+.bilan i.local-cle { background: #d9ab83; }
+.bilan i.propre-cle { background: var(--bas-carbone); }
+@media (max-width: 860px) {
+  #dependance .graphique { height: 72vh; height: 72svh; }
+}
+
+/* La nouvelle dépendance */
+.lien-flux { fill: var(--autres); fill-opacity: .4; transition: fill-opacity .3s; }
+.lien-flux.accent { fill: var(--importe); fill-opacity: .55; }
+.lien-flux:hover { fill-opacity: .8; }
+.noeud { fill: var(--encre-2); }
+.noeud.accent { fill: var(--importe); }
+.nom-flux { font-size: 14px; fill: var(--encre); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--fond); stroke-width: 3; }
+.nom-flux.accent { font-weight: 700; }
+@media (max-width: 860px) {
+  #techno .graphique { height: 72vh; height: 72svh; }
+  .nom-flux { font-size: 12px; }
+}

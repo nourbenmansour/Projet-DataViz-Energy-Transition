@@ -5,6 +5,8 @@ import { creerFiche } from "./js/fiche.js";
 import { creerImportations } from "./js/importations.js";
 import { creerNuage } from "./js/nuage.js";
 import { creerPic } from "./js/pic.js";
+import { creerDependance } from "./js/dependance.js";
+import { creerTechnologies } from "./js/technologies.js";
 
 const BAS_CARBONE = ["nucleaire", "hydraulique", "eolien", "solaire", "autres"];
 
@@ -51,9 +53,22 @@ const ETAPES = {
   "importations-4": { region: "ue", mesure: "sol", accent: ["FRA", "SWE", "UE27"] },
   "importations-5": { region: "ue", mesure: "conso" },
   "importations-6": { region: "ue", mesure: "conso", accent: ["UE27"] },
+
+  "dependance-1": { region: "monde", annee: 2024, accent: ["JPN", "KOR", "UE27", "SAU", "RUS", "AUS"] },
+  "dependance-2": { region: "monde", lire: true, accent: ["USA", "GBR"] },
+  "dependance-3": { region: "monde", annee: 2024, accent: ["CHN", "IND"] },
+  "dependance-4": { region: "ue", annee: 2024, accent: [] },
+  "dependance-5": { region: "ue", lire: true, accent: ["NLD", "POL", "DNK", "UE27"] },
+  "dependance-6": { region: "ue", annee: 2024, accent: ["FIN", "PRT", "SWE", "FRA", "LUX", "LVA", "IRL"] },
+
+  "techno-1": { region: "monde", produit: "solaire", annee: 2024, accent: ["CHN"] },
+  "techno-2": { region: "monde", produit: "batteries", annee: 2024, accent: ["CHN"] },
+  "techno-3": { region: "ue", produit: "solaire", annee: 2024, accent: ["CHN", "NLD"] },
+  "techno-4": { region: "ue", produit: "batteries", annee: 2024, accent: ["CHN", "DEU"] },
+  "techno-5": { region: "ue", produit: "batteries", annee: 2024, accent: [] },
 };
 
-const [carte, cascade, nuage, pic, bulles, importations] = await Promise.all([
+const [carte, cascade, nuage, pic, bulles, importations, dependance, techno] = await Promise.all([
   Promise.all(["carte", "frontieres-50m", "frontieres-110m"].map((f) => d3.json(`data/${f}.json`)))
     .then((fichiers) => creerCarte(...fichiers)),
   d3.json("data/cascade.json").then(creerCascade),
@@ -61,9 +76,11 @@ const [carte, cascade, nuage, pic, bulles, importations] = await Promise.all([
   d3.json("data/pic.json").then(creerPic),
   d3.json("data/bulles.json").then(creerBulles),
   d3.json("data/importations.json").then(creerImportations),
+  d3.json("data/dependance.json").then(creerDependance),
+  d3.json("data/technologies.json").then(creerTechnologies),
   d3.json("data/fiches.json").then(creerFiche),
 ]);
-const SCENES = { carte, cascade, nuage, pic, bulles, importations };
+const SCENES = { carte, cascade, nuage, pic, bulles, importations, dependance, techno };
 
 const etapes = document.querySelectorAll(".etape");
 const etroit = matchMedia("(max-width: 860px)");
