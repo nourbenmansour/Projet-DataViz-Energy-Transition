@@ -77,7 +77,6 @@ th:first-child { text-align: left; font-weight: 400; }
 tr.total > * { font-weight: 650; }
 
 footer { max-width: 1200px; margin: auto; padding: 3rem clamp(1rem, 4vw, 3rem) 5rem; }
-footer h2 { font-size: 1.6rem; margin-bottom: .8rem; }
 footer p { max-width: 68ch; font-size: .95rem; color: var(--encre-2); }
 
 @media (max-width: 860px) {
