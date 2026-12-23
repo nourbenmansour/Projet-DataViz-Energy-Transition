@@ -75,9 +75,9 @@ export function creerFiche({ annees, fiches }) {
     niveaux.append("line").attr("x1", marge.gauche).attr("x2", width - marge.droite);
     niveaux.append("text").attr("x", marge.gauche - 6).attr("dy", ".35em").attr("text-anchor", "end")
       .text((d) => nombre(d, d % 1 ? 1 : 0));
-    const dates = svg.append("g").attr("class", "grille").selectAll("text").data([1990, 2000, 2010, 2024]).join("text");
+    const dates = svg.append("g").attr("class", "grille").selectAll("text").data([2000, 2012, 2024]).join("text");
     dates.attr("x", (d) => x(d)).attr("y", height - 4)
-      .attr("text-anchor", (d) => (d === 1990 ? "start" : d === 2024 ? "end" : "middle")).text((d) => d);
+      .attr("text-anchor", (d) => (d === 2000 ? "start" : d === 2024 ? "end" : "middle")).text((d) => d);
 
     for (const s of series) {
       const serie = fiche[s.cle];

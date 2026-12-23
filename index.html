@@ -10,7 +10,16 @@
   <script defer src="lib/topojson-client.min.js"></script>
   <script type="module" src="main.js"></script>
 </head>
-<body>
+<body class="comprendre">
+  <nav class="menu" aria-label="Pages du site">
+    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
+    <ul>
+      <li><a href="index.html" aria-current="page">Comprendre</a></li>
+      <li><a href="dashboard.html">Explorer</a></li>
+      <li><a href="pays.html">Votre pays</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+    </ul>
+  </nav>
   <header class="ouverture">
     <h1>Même planète, deux&nbsp;trajectoires</h1>
     <p>L'éolien et le solaire battent des records. Mais remplacent-ils le charbon, le pétrole et le gaz, ou viennent-ils seulement s'y ajouter&nbsp;?</p>
@@ -216,8 +225,8 @@
       <div class="recit">
         <div class="etapes">
           <article class="etape" id="pic-1">
-            <h3>En 1990, presque tout monte</h3>
-            <p>La Russie vient d'atteindre son record, en 1989. Partout ailleurs, la consommation fossile continue de grimper.</p>
+            <h3>En 2000, presque tout monte</h3>
+            <p>La Russie a déjà passé son record, en 1989. Partout ailleurs, la consommation fossile continue de grimper.</p>
           </article>
           <article class="etape" id="pic-2">
             <h3>Les premiers pays s'arrêtent</h3>
@@ -249,10 +258,10 @@
               <button type="button" data-region="monde">Monde</button>
               <button type="button" data-region="ue">UE à 27</button>
             </div>
-            <button type="button" class="lecture" id="pic-lecture">Lire depuis 1965</button>
+            <button type="button" class="lecture" id="pic-lecture">Lire depuis 2000</button>
             <label class="curseur">
               <span class="sr">Année</span>
-              <input type="range" id="pic-annee" min="1965" max="2024" step="1" value="2024">
+              <input type="range" id="pic-annee" min="2000" max="2024" step="1" value="2024">
               <output id="pic-annee-texte" for="pic-annee">2024</output>
             </label>
           </div>
@@ -272,25 +281,25 @@
       <div class="recit">
         <div class="etapes">
           <article class="etape" id="bulles-1">
-            <h3>En 1990, la richesse se paie en CO₂</h3>
-            <p>Les États-Unis émettent <strong>20&nbsp;tonnes</strong> par habitant, la Chine 2&nbsp;tonnes, et l'Inde moins d'une tonne. Les pays pauvres sont en bas à gauche, les plus gros émetteurs à droite.</p>
+            <h3>En 2000, la richesse se paie en CO₂</h3>
+            <p>Les États-Unis émettent <strong>21&nbsp;tonnes</strong> par habitant, la Chine 3&nbsp;tonnes, et l'Inde moins d'une tonne. Les pays pauvres sont en bas à gauche, les plus gros émetteurs à droite.</p>
           </article>
           <article class="etape" id="bulles-2">
             <h3>La Chine et l'Inde prennent le même chemin</h3>
-            <p>En Chine, le PIB par habitant est multiplié par 14, et le CO₂ par habitant par <strong>près de quatre</strong>. L'Inde suit la même direction, mais reste à 2&nbsp;tonnes.</p>
+            <p>En Chine, le PIB par habitant est multiplié par près de six, et le CO₂ par habitant par <strong>trois</strong>. L'Inde suit la même direction, mais reste à 2&nbsp;tonnes.</p>
           </article>
           <article class="etape" id="bulles-3">
             <h3>Mais la règle n'est plus automatique</h3>
-            <p>Depuis 1990, 132 pays se sont enrichis. Parmi eux, 77 émettent plus de CO₂ par habitant, mais <strong>55 en émettent moins</strong>, comme les États-Unis et la France.</p>
+            <p>Depuis 2000, 138 pays se sont enrichis. Parmi eux, 87 émettent plus de CO₂ par habitant, mais <strong>51 en émettent moins</strong>, comme les États-Unis et la France.</p>
             <p>En 2024, un habitant de la Chine émet en moyenne deux fois plus qu'un habitant de la France.</p>
           </article>
           <article class="etape" id="bulles-4">
             <h3>L'Europe partait de haut</h3>
-            <p>En 1990, l'Union européenne émet en moyenne 9,2&nbsp;tonnes par habitant, deux fois plus que le monde. L'Estonie dépasse 23&nbsp;tonnes et le Luxembourg 30.</p>
+            <p>En 2000, l'Union européenne émet en moyenne 8,4&nbsp;tonnes par habitant, deux fois plus que le monde. L'Estonie dépasse 11&nbsp;tonnes et le Luxembourg approche 20.</p>
           </article>
           <article class="etape" id="bulles-5">
             <h3>Presque toutes les bulles descendent</h3>
-            <p>Depuis 1990, les 27 pays de l'Union se sont <strong>tous enrichis</strong>. Pourtant, 26 émettent moins de CO₂ par habitant. Seule la Croatie est restée stable.</p>
+            <p>Depuis 2000, les 27 pays de l'Union se sont <strong>tous enrichis</strong>. Pourtant, 24 émettent moins de CO₂ par habitant. Seules la Croatie, la Lituanie et la Lettonie émettent plus.</p>
           </article>
           <article class="etape" id="bulles-6">
             <h3>Une bonne nouvelle, à nuancer</h3>
@@ -317,11 +326,11 @@
               <button type="button" data-region="monde">Monde</button>
               <button type="button" data-region="ue">Europe</button>
             </div>
-            <button type="button" class="lecture" id="bulles-lecture">Lire depuis 1990</button>
+            <button type="button" class="lecture" id="bulles-lecture">Lire depuis 2000</button>
             <label class="curseur">
               <span class="sr">Année</span>
-              <input type="range" id="bulles-annee" min="1990" max="2024" step="1" value="1990">
-              <output id="bulles-annee-texte" for="bulles-annee">1990</output>
+              <input type="range" id="bulles-annee" min="2000" max="2024" step="1" value="2000">
+              <output id="bulles-annee-texte" for="bulles-annee">2000</output>
             </label>
           </div>
         </figure>
@@ -362,7 +371,7 @@
           </article>
           <article class="etape" id="importations-6">
             <h3>La baisse est réelle, mais plus petite</h3>
-            <p>Depuis 1990, le CO₂ par habitant de l'Union a baissé de 42&nbsp;% sur son sol. En comptant les importations, il baisse encore, mais de <strong>30&nbsp;%</strong>.</p>
+            <p>Depuis 2000, le CO₂ par habitant de l'Union a baissé de 36&nbsp;% sur son sol. En comptant les importations, il baisse encore, mais de <strong>26&nbsp;%</strong>.</p>
             <p>L'Europe n'a donc pas seulement déplacé ses émissions. Elle en a aussi évité.</p>
           </article>
         </div>

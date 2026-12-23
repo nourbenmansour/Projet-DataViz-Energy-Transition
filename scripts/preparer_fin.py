@@ -12,7 +12,7 @@ import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 RAW = DATA / "raw"
-DEBUT, FIN = 1990, 2024
+DEBUT, FIN = 2000, 2024
 NB_EMETTEURS = 20
 SOL, CONSO = "co2_per_capita", "consumption_co2_per_capita"
 # Les deux échelles du récit : nom chez OWID et code à la Banque mondiale.
@@ -89,7 +89,7 @@ def main():
         print(iso, round(d.loc[iso, SOL], 1), "->", round(d.loc[iso, CONSO], 1),
               "| échange net", round(d.loc[iso, "trade_co2"]), "Mt")
     s = co2[co2.iso_code == "UE27"].set_index("year")
-    print("UE depuis 1990 :", {c: f"{s[c][FIN] / s[c][DEBUT] - 1:.0%}" for c in (SOL, CONSO)})
+    print(f"UE depuis {DEBUT} :", {c: f"{s[c][FIN] / s[c][DEBUT] - 1:.0%}" for c in (SOL, CONSO)})
     print(len(fiches), "fiches, dont", sum("fossile" in f for f in fiches.values()), "avec l'énergie totale")
 
 

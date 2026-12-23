@@ -1,4 +1,4 @@
-// Scène 4 : PIB et CO₂ par habitant, une bulle par pays, 1990-2024.
+// Scène 4 : PIB et CO₂ par habitant, une bulle par pays, 2000-2024.
 // Tout le dessin dépend de deux nombres : le temps (année, avec décimales)
 // et le zoom (0 = monde, 1 = Europe). Chaque image est redessinée à partir d'eux.
 

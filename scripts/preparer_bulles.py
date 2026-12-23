@@ -1,4 +1,4 @@
-"""Scène 4 (bulles) : PIB et CO2 par habitant, par pays, 1990-2024.
+"""Scène 4 (bulles) : PIB et CO2 par habitant, par pays, 2000-2024.
 
 Entrées : data/raw/owid_co2.csv, data/raw/banque_mondiale_pib.csv
           data/carte.json (noms français : lancer preparer_carte.py avant)
@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-DEBUT, FIN = 1990, 2024
+DEBUT, FIN = 2000, 2024
 POPULATION_MIN = 1_000_000
 VOISINS = {"GBR", "NOR", "CHE"}  # montrés à l'échelle européenne, hors UE
 

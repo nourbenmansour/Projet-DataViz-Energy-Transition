@@ -34,17 +34,17 @@ const ETAPES = {
   "nuage-5": { region: "ue", lire: true, accent: ["EST", "DNK", "PRT", "HRV"] },
   "nuage-6": { region: "ue", annee: 2024, accent: ["DEU", "FRA"] },
 
-  "pic-1": { region: "monde", annee: 1990, accent: ["RUS"] },
-  "pic-2": { region: "monde", lire: true, depuis: 1990, accent: ["USA", "JPN", "BRA", "CAN", "KOR"] },
+  "pic-1": { region: "monde", annee: 2000, accent: ["RUS"] },
+  "pic-2": { region: "monde", lire: true, depuis: 2000, accent: ["USA", "JPN", "BRA", "CAN", "KOR"] },
   "pic-3": { region: "monde", annee: 2024, accent: ["MONDE", "CHN", "IND", "IRN", "SAU", "IDN"] },
   "pic-4": { region: "ue", lire: true, accent: ["UE27", "DEU", "FRA"] },
   "pic-5": { region: "ue", annee: 2024, accent: ["ESP", "BEL", "NLD"] },
 
-  "bulles-1": { region: "monde", annee: 1990, accent: ["USA", "CHN", "IND"] },
+  "bulles-1": { region: "monde", annee: 2000, accent: ["USA", "CHN", "IND"] },
   "bulles-2": { region: "monde", lire: true, accent: ["CHN", "IND"] },
   "bulles-3": { region: "monde", annee: 2024, accent: ["USA", "CHN", "FRA"] },
-  "bulles-4": { region: "ue", annee: 1990, accent: ["EST", "LUX"] },
-  "bulles-5": { region: "ue", lire: true, accent: ["EST", "DEU", "HRV"] },
+  "bulles-4": { region: "ue", annee: 2000, accent: ["EST", "LUX"] },
+  "bulles-5": { region: "ue", lire: true, accent: ["EST", "DEU", "HRV", "LTU"] },
   "bulles-6": { region: "ue", annee: 2024, pays: "FRA", accent: ["DNK", "POL"] },
 
   "importations-1": { region: "monde", mesure: "sol" },

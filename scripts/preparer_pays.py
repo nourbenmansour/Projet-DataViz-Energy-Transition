@@ -2,7 +2,7 @@
 
 Entrées : data/raw/owid_energy.csv
           data/carte.json (noms français : lancer preparer_carte.py avant)
-Sorties : data/nuage.json (2015-2024), data/pic.json (1965-2024)
+Sorties : data/nuage.json (2015-2024), data/pic.json (2000-2024, record cherché depuis 1965)
 Usage   : python scripts/preparer_pays.py
 """
 import json
@@ -12,7 +12,8 @@ import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 DEBUT, FIN = 2015, 2024          # même période que la cascade
-PIC_DEBUT = 1965                 # début des séries d'OWID
+PIC_DEBUT = 1965                 # début des séries d'OWID : le record est cherché depuis
+PIC_AFFICHE = 2000               # mais les courbes commencent en 2000, comme les autres graphiques
 NB_MONDE = 30                    # les plus gros consommateurs
 NB_PETITS_MULTIPLES = 11         # plus la référence (Monde ou UE) : 12 graphiques
 STABLE = 2                       # moins de 2 points : stable, comme dans la fiche
@@ -72,10 +73,13 @@ def main():
     def courbe(pays, iso, nom):
         s = fossile[pays]
         maximum = s.max()
+        # Meilleure valeur avant 2000 : le graphique en a besoin pour placer le record.
+        avant = s[s.index < PIC_AFFICHE].dropna()
         return {"iso": iso, "nom": nom, "pic": int(s.idxmax()),
-                "v": [None if pd.isna(v) else round(100 * v / maximum, 1) for v in s]}
+                "avant": None if avant.empty else {"annee": int(avant.idxmax()), "v": round(100 * avant.max() / maximum, 1)},
+                "v": [None if pd.isna(v) else round(100 * v / maximum, 1) for v in s[s.index >= PIC_AFFICHE]]}
 
-    pic = {"debut": PIC_DEBUT, "fin": FIN}
+    pic = {"debut": PIC_AFFICHE, "fin": FIN}
     for cle, isos in groupes.items():
         pays_ref, iso_ref, nom_ref = REFERENCES[cle]
         pic[cle] = [courbe(pays_ref, iso_ref, nom_ref)] + [
@@ -85,7 +89,7 @@ def main():
         recents = [c for c in tous if c["pic"] >= FIN - 2]
         print(f"   sur {len(tous)} pays, record en {FIN - 2} ou après :", [c["iso"] for c in recents],
               "| pic le plus récent avant :", max((c["pic"], c["iso"]) for c in tous if c["pic"] < FIN - 2))
-    assert len(pic["monde"][0]["v"]) == FIN - PIC_DEBUT + 1
+    assert len(pic["monde"][0]["v"]) == FIN - PIC_AFFICHE + 1
 
     for nom, contenu in (("nuage", nuage), ("pic", pic)):
         (DATA / f"{nom}.json").write_text(

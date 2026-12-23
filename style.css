@@ -281,3 +281,92 @@ footer p { max-width: 68ch; font-size: .95rem; color: var(--encre-2); }
   #techno .graphique { height: 72vh; height: 72svh; }
   .nom-flux { font-size: 12px; }
 }
+
+/* Tableau de bord */
+.tdb { font-size: 16px; }
+.tdb-tete { position: sticky; top: 0; z-index: 5; background: var(--fond); border-bottom: 1px solid var(--trait); padding: .8rem clamp(1rem, 3vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; }
+.tdb-titre h1 { font-size: 1.5rem; }
+.tdb-titre p { margin: .1rem 0 0; font-size: .9rem; color: var(--encre-2); }
+.tdb-filtres { flex: 1 1 32rem; justify-content: flex-end; }
+.tdb-filtres .curseur { max-width: 22rem; }
+.tdb-filtres .curseur span, .tdb-pays span { font-size: .85rem; color: var(--encre-2); }
+.tdb-pays { display: flex; align-items: center; gap: .5rem; }
+.tdb-pays select { font: inherit; min-height: 44px; min-width: 12rem; padding: .2rem .5rem; border: 1px solid var(--encre); border-radius: 6px; background: var(--fond); color: var(--encre); }
+.tdb main { max-width: 1600px; margin: auto; padding: 1.2rem clamp(1rem, 3vw, 2rem); }
+.tdb-chiffres-titre { margin: 0 0 .5rem; font: 400 1.2rem/1.2 var(--titre); }
+.tdb-tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.tuile { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: .8rem 1rem; }
+.tuile p { margin: 0; }
+.tuile-titre { font-size: .85rem; color: var(--encre-2); display: flex; align-items: center; }
+.tuile-titre i { display: inline-block; width: .75em; height: .75em; border-radius: 2px; margin-right: .45em; flex: none; }
+.c-fossile { background: var(--fossile); }
+.c-propre { background: var(--bas-carbone); }
+.tuile-valeur { font: 400 2.1rem/1.15 var(--titre); font-variant-numeric: tabular-nums; }
+.tdb-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.panneau-tdb { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: 1rem 1.2rem; min-width: 0; }
+.panneau-tdb.large { grid-column: 1 / -1; max-width: none; margin: 0; }
+.panneau-tdb > h2 { font-size: 1.2rem; margin-bottom: .3rem; }
+.panneau-tdb .graphique { position: static; height: auto; padding: 0; }
+.panneau-tdb .toile { flex: none; height: 380px; max-height: none; }
+#pic.panneau-tdb .toile, #dependance.panneau-tdb .toile, #importations.panneau-tdb .toile { height: 480px; }
+#bulles.panneau-tdb .toile { height: 400px; }
+.panneau-tdb .lieu { font-size: 1.05rem; }
+.panneau-tdb .bilan { font-size: .85rem; }
+.panneau-tdb .tableau { margin-top: .8rem; }
+.panneau-tdb .commandes { gap: .5rem .8rem; }
+.tdb-absent { margin: 0 0 .3rem; font-size: .85rem; color: var(--encre-2); background: #eef2f0; border-radius: 4px; padding: .3rem .6rem; }
+.tdb-note { font-size: .85rem; color: var(--encre-2); max-width: 80ch; margin-top: 1.2rem; }
+.tdb-chargement { color: var(--encre-2); }
+.tdb footer { padding-top: 1rem; }
+@media (max-width: 1100px) {
+  .tdb-grille { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .tdb-tete { position: static; }
+  .tdb-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .tuile-valeur { font-size: 1.6rem; }
+  .panneau-tdb { padding: .8rem; }
+  .panneau-tdb .toile { height: 340px; }
+  #pic.panneau-tdb .toile, #dependance.panneau-tdb .toile, #importations.panneau-tdb .toile { height: 460px; }
+  .tdb-pays select { min-width: 0; flex: 1; }
+}
+.tdb footer { max-width: 1600px; padding-left: clamp(1rem, 3vw, 2rem); padding-right: clamp(1rem, 3vw, 2rem); }
+.panneau-tdb#fiche h3 { font-size: 1.5rem; }
+/* Le tableau de bord ne suit pas la hauteur de l'écran : chaque graphique a sa propre hauteur. */
+.tdb .panneau-tdb .graphique { position: static !important; height: auto !important; border-bottom: 0; z-index: auto; background: transparent; }
+
+/* Menu commun à toutes les pages */
+:root { --menu-h: 3.2rem; }
+.menu { position: sticky; top: 0; z-index: 10; height: var(--menu-h); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--trait); background: var(--fond); font-size: .95rem; }
+/* Le graphique du récit et les filtres d'Explorer se collent sous le menu. */
+.comprendre .graphique { top: var(--menu-h); height: calc(100vh - var(--menu-h)); }
+.tdb .tdb-tete { top: var(--menu-h); }
+.menu-marque { font: 400 1.1rem/1.2 var(--titre); text-decoration: none; }
+.menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem; margin: 0; padding: 0; }
+.menu ul a { display: block; padding: .45rem .8rem; border-radius: 6px; text-decoration: none; color: var(--encre-2); }
+.menu ul a:hover { background: #e6ebe9; color: var(--encre); }
+.menu ul a[aria-current="page"] { color: var(--encre); font-weight: 650; box-shadow: inset 0 -2px 0 var(--encre); border-radius: 6px 6px 0 0; }
+@media (max-width: 860px) {
+  :root { --menu-h: 2.8rem; }
+  .menu { font-size: .9rem; justify-content: center; }
+  .menu-marque { display: none; }
+  .menu ul { flex-wrap: nowrap; }
+  .menu ul a { padding: .4rem .55rem; }
+  .comprendre .graphique { height: 66svh; }
+  .comprendre #carte .graphique, .comprendre #bulles .graphique { height: 70svh; }
+  .comprendre #importations .graphique, .comprendre #nuage .graphique, .comprendre #pic .graphique,
+  .comprendre #dependance .graphique, .comprendre #techno .graphique { height: 72svh; }
+}
+
+.suite { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.bouton-lien { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.1rem; border: 1px solid var(--encre); border-radius: 6px; text-decoration: none; }
+.bouton-lien:first-child { background: var(--encre); color: #fff; }
+.bouton-lien:hover { background: #e6ebe9; color: var(--encre); }
+
+/* À propos */
+.apropos { max-width: 760px; }
+.apropos h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 1.5rem; }
+.apropos h2 { font-size: 1.5rem; margin: 2rem 0 .6rem; }
+.apropos ul { padding-left: 1.2rem; margin: 0 0 1em; }
+.apropos li { margin-bottom: .4rem; }
+#tdb-fiche { margin-left: .4rem; }

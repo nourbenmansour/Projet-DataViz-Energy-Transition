@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorer · Même planète, deux trajectoires</title>
+  <meta name="description" content="Tous les graphiques de « Même planète, deux trajectoires » sur une seule page, pilotés par l'échelle, l'année et le pays.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lib/d3.min.js"></script>
+  <script defer src="lib/topojson-client.min.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body class="tdb">
+  <nav class="menu" aria-label="Pages du site">
+    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
+    <ul>
+      <li><a href="index.html">Comprendre</a></li>
+      <li><a href="dashboard.html" aria-current="page">Explorer</a></li>
+      <li><a href="pays.html">Votre pays</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+    </ul>
+  </nav>
+  <header class="tdb-tete">
+    <div class="tdb-titre">
+      <h1>Explorer les données</h1>
+      <p>Choisissez l'échelle, l'année et un pays : tous les graphiques suivent. <a id="tdb-fiche" href="pays.html" hidden></a></p>
+    </div>
+    <div class="commandes tdb-filtres">
+      <div class="bascule" role="group" aria-label="Échelle de tout le tableau de bord">
+        <button type="button" data-tdb-region="monde" aria-pressed="true">Monde</button>
+        <button type="button" data-tdb-region="ue" aria-pressed="false">UE à 27</button>
+      </div>
+      <label class="curseur">
+        <span>Année</span>
+        <input type="range" id="tdb-annee" min="2000" max="2024" step="1" value="2024">
+        <output id="tdb-annee-texte" for="tdb-annee">2024</output>
+      </label>
+      <label class="tdb-pays">
+        <span>Pays</span>
+        <select id="tdb-pays"><option value="">Aucun</option></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="tdb-chiffres" aria-label="Chiffres clés" aria-live="polite">
+      <p class="tdb-chiffres-titre" id="tdb-chiffres-titre"></p>
+      <div class="tdb-tuiles" id="tdb-tuiles"></div>
+    </section>
+    <div class="tdb-grille" id="tdb-grille">
+      <p class="tdb-chargement">Chargement des graphiques…</p>
+    </div>
+    <p class="tdb-note">Les filtres du haut s'appliquent à tous les graphiques. Chaque graphique garde aussi ses propres boutons. Le curseur couvre 2000 à 2024, comme tous les graphiques. La cascade et le nuage mesurent l'évolution depuis 2015 : avant 2015, ils restent sur 2015.</p>
+  </main>
+
+  <footer>
+    <p>Sources : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Ember et le Global Carbon Project ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a> ; commerce des panneaux et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab) ; frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  </footer>
+</body>
+</html>

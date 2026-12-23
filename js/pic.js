@@ -21,12 +21,13 @@ export function creerPic(donnees) {
   const curseur = d3.select("#pic-annee");
 
   // Record et année du record, en ne regardant que jusqu'à l'année montrée.
+  // Les courbes commencent en 2000, mais le record peut être plus ancien : c.avant le donne.
   function recordA(c, annee) {
-    let meilleur = null;
+    let meilleur = c.avant ? { ...c.avant } : null;
     c.v.forEach((v, i) => {
-      if (v !== null && debut + i <= annee && (meilleur === null || v >= c.v[meilleur])) meilleur = i;
+      if (v !== null && debut + i <= annee && (meilleur === null || v >= meilleur.v)) meilleur = { annee: debut + i, v };
     });
-    return meilleur === null ? null : { annee: debut + meilleur, v: c.v[meilleur] };
+    return meilleur;
   }
 
   function statut(c, annee) {
@@ -88,7 +89,8 @@ export function creerPic(donnees) {
     // L'échelle reste celle du record de toute la série, pour que la courbe ne saute pas.
     panneaux.select(".record").each(function (c) {
       const r = recordA(c, annee);
-      d3.select(this).attr("opacity", r ? 1 : 0).attr("r", 4)
+      const visible = r && r.annee >= debut;
+      d3.select(this).attr("opacity", visible ? 1 : 0).attr("r", 4)
         .attr("cx", r ? x(r.annee) : 0).attr("cy", r ? y(r.v) : 0)
         .classed("passe", Boolean(r) && annee - r.annee >= RECENT);
     });

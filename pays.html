@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votre pays · Même planète, deux trajectoires</title>
+  <meta name="description" content="La fiche d'un pays : électricité, énergie, CO₂ et richesse, de 2000 à 2024.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lib/d3.min.js"></script>
+  <script type="module" src="pays.js"></script>
+</head>
+<body class="page-pays">
+  <nav class="menu" aria-label="Pages du site">
+    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
+    <ul>
+      <li><a href="index.html">Comprendre</a></li>
+      <li><a href="dashboard.html">Explorer</a></li>
+      <li><a href="pays.html" aria-current="page">Votre pays</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section class="scene" id="fiche" aria-labelledby="fiche-titre">
+      <h2 id="fiche-titre">Et votre pays&nbsp;?</h2>
+      <p class="chapo">Choisissez un pays pour lui poser toutes les questions du site : son électricité, son énergie, son CO₂ et sa richesse, de 2000 à 2024.</p>
+      <div class="commandes fiche-choix">
+        <div class="bascule" role="group" aria-label="Choix rapide">
+          <button type="button" data-pays="MONDE">Monde</button>
+          <button type="button" data-pays="UE27">UE à 27</button>
+          <button type="button" data-pays="FRA">France</button>
+        </div>
+        <label for="fiche-pays" class="sr">Pays</label>
+        <select id="fiche-pays"></select>
+      </div>
+      <div aria-live="polite">
+        <h3 id="fiche-titre-reponse"></h3>
+        <p id="fiche-reponse"></p>
+      </div>
+      <div class="fiche-grille" id="fiche-graphiques"></div>
+      <p class="note">Dans l'énergie totale, le nucléaire est compté en chaleur, soit environ trois fois son électricité. Une centrale qui ferme, comme en Allemagne, fait donc beaucoup baisser le bas-carbone sur ce graphique, même si la part bas-carbone de l'électricité augmente.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Sources : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Ember et le Global Carbon Project ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a> ; commerce des panneaux et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab) ; frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  </footer>
+</body>
+</html>
