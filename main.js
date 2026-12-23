@@ -1,12 +1,15 @@
-import { creerBulles } from "./js/bulles.js";
-import { creerCarte } from "./js/carte.js";
-import { creerCascade } from "./js/cascade.js";
-import { creerFiche } from "./js/fiche.js";
-import { creerImportations } from "./js/importations.js";
-import { creerNuage } from "./js/nuage.js";
-import { creerPic } from "./js/pic.js";
-import { creerDependance } from "./js/dependance.js";
-import { creerTechnologies } from "./js/technologies.js";
+import { creerBulles } from "./js/bulles.js?v=4";
+import { creerCarte } from "./js/carte.js?v=4";
+import { creerCascade } from "./js/cascade.js?v=4";
+import { creerImportations } from "./js/importations.js?v=4";
+import { creerNuage } from "./js/nuage.js?v=4";
+import { creerPic } from "./js/pic.js?v=4";
+import { creerDependance } from "./js/dependance.js?v=4";
+import { creerTechnologies } from "./js/technologies.js?v=4";
+
+// Toujours redemander les fichiers au serveur : une copie ancienne en cache
+// mélangerait des données et du code de versions différentes.
+const FRAIS = { cache: "no-cache" };
 
 const BAS_CARBONE = ["nucleaire", "hydraulique", "eolien", "solaire", "autres"];
 
@@ -69,16 +72,15 @@ const ETAPES = {
 };
 
 const [carte, cascade, nuage, pic, bulles, importations, dependance, techno] = await Promise.all([
-  Promise.all(["carte", "frontieres-50m", "frontieres-110m"].map((f) => d3.json(`data/${f}.json`)))
+  Promise.all(["carte", "frontieres-50m", "frontieres-110m"].map((f) => d3.json(`data/${f}.json`, FRAIS)))
     .then((fichiers) => creerCarte(...fichiers)),
-  d3.json("data/cascade.json").then(creerCascade),
-  d3.json("data/nuage.json").then(creerNuage),
-  d3.json("data/pic.json").then(creerPic),
-  d3.json("data/bulles.json").then(creerBulles),
-  d3.json("data/importations.json").then(creerImportations),
-  d3.json("data/dependance.json").then(creerDependance),
-  d3.json("data/technologies.json").then(creerTechnologies),
-  d3.json("data/fiches.json").then(creerFiche),
+  d3.json("data/cascade.json", FRAIS).then(creerCascade),
+  d3.json("data/nuage.json", FRAIS).then(creerNuage),
+  d3.json("data/pic.json", FRAIS).then(creerPic),
+  d3.json("data/bulles.json", FRAIS).then(creerBulles),
+  d3.json("data/importations.json", FRAIS).then(creerImportations),
+  d3.json("data/dependance.json", FRAIS).then(creerDependance),
+  d3.json("data/technologies.json", FRAIS).then(creerTechnologies),
 ]);
 const SCENES = { carte, cascade, nuage, pic, bulles, importations, dependance, techno };
 

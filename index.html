@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Même planète, deux trajectoires</title>
   <meta name="description" content="Les énergies propres remplacent-elles le fossile, ou s'y ajoutent-elles ? Le monde et l'Union européenne comparés, de 2015 à 2024.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="lib/d3.min.js"></script>
   <script defer src="lib/topojson-client.min.js"></script>
-  <script type="module" src="main.js"></script>
+  <script type="module" src="main.js?v=4"></script>
 </head>
 <body class="comprendre">
   <nav class="menu" aria-label="Pages du site">
@@ -525,26 +525,6 @@
         <summary>Voir les chiffres</summary>
         <div class="defile"><table id="techno-tableau"></table></div>
       </details>
-    </section>
-
-    <section class="scene" id="fiche" aria-labelledby="fiche-titre">
-      <h2 id="fiche-titre">Et votre pays&nbsp;?</h2>
-      <p class="chapo">Choisissez un pays pour lui poser toutes les questions de cette page.</p>
-      <div class="commandes fiche-choix">
-        <div class="bascule" role="group" aria-label="Choix rapide">
-          <button type="button" data-pays="MONDE">Monde</button>
-          <button type="button" data-pays="UE27">UE à 27</button>
-          <button type="button" data-pays="FRA">France</button>
-        </div>
-        <label for="fiche-pays" class="sr">Pays</label>
-        <select id="fiche-pays"></select>
-      </div>
-      <div aria-live="polite">
-        <h3 id="fiche-titre-reponse"></h3>
-        <p id="fiche-reponse"></p>
-      </div>
-      <div class="fiche-grille" id="fiche-graphiques"></div>
-      <p class="note">Dans l'énergie totale, le nucléaire est compté en chaleur, soit environ trois fois son électricité. Une centrale qui ferme, comme en Allemagne, fait donc beaucoup baisser le bas-carbone sur ce graphique, même si la part bas-carbone de l'électricité augmente.</p>
     </section>
 
     <section class="scene conclusion" aria-labelledby="conclusion-titre">

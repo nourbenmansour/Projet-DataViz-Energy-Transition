@@ -26,9 +26,12 @@ const pct = (n) => `${fr(n, 1)} %`;
 const twh = (n) => `${fr(n, 0)} TWh`;
 
 export function creerCascade(donnees) {
-  const { debut, fin, regions } = donnees;
+  const { debut, fin, regions, pays = {} } = donnees;
   const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
-  const etat = { region: "monde", annee: fin, visibles: 0, accent: null };
+  const etat = { region: "monde", annee: fin, visibles: 0, accent: null, pays: null };
+  // Un pays choisi (tableau de bord) remplace le monde ou l'UE.
+  const serie = () => (etat.pays && pays[etat.pays]) || regions[etat.region];
+  const lieu = () => (etat.pays && pays[etat.pays] ? pays[etat.pays].nom : LIEUX[etat.region]);
   let minuterie = null;
 
   const toile = d3.select("#cascade-toile");
@@ -41,9 +44,9 @@ export function creerCascade(donnees) {
   const bouton = d3.select("#cascade-lecture");
   const curseur = d3.select("#cascade-annee");
 
-  function calculer({ region, annee }) {
-    const base = regions[region][debut];
-    const actuel = regions[region][annee];
+  function calculer({ annee }) {
+    const base = serie()[debut];
+    const actuel = serie()[annee];
     const total2015 = d3.sum(SOURCES, (s) => base[s.cle]);
     let cumul = 0;
     const lignes = SOURCES.map((s) => {
@@ -69,7 +72,10 @@ export function creerCascade(donnees) {
     const marge = { haut: 8, bas: 40, gauche: petit ? 88 : 122 };
     const lignes = calculer(etat);
 
-    const x = d3.scaleLinear(DOMAINE, [marge.gauche, width - 4]);
+    // Un pays peut varier bien plus que le monde : l'axe s'élargit si besoin, par pas de 5 points.
+    const etendue = d3.extent(lignes.flatMap((l) => [l.de, l.a]));
+    const x = d3.scaleLinear([Math.min(DOMAINE[0], Math.floor(etendue[0] / 5) * 5 - 2.5),
+      Math.max(DOMAINE[1], Math.ceil(etendue[1] / 5) * 5 + 2.5)], [marge.gauche, width - 4]);
     // Un vide sépare les fossiles, le bas-carbone et le total.
     const rang = (i) => i + (i > 2 ? 0.45 : 0) + (i > 7 ? 0.45 : 0);
     const pas = (height - marge.haut - marge.bas) / (rang(8) + 1);
@@ -81,9 +87,11 @@ export function creerCascade(donnees) {
       .delay((_, i) => (i >= dejaVisibles ? (i - dejaVisibles) * decalage : 0));
 
     svg.attr("viewBox", `0 0 ${width} ${height}`)
-      .attr("aria-label", `Variation de chaque énergie, ${LIEUX[etat.region]}, ${debut} à ${etat.annee}`);
+      .attr("aria-label", `Variation de chaque énergie, ${lieu()}, ${debut} à ${etat.annee}`);
 
-    const graduations = petit ? [-10, 0, 10] : [-15, -10, -5, 0, 5, 10, 15];
+    const [d0, d1] = x.domain();
+    const graduations = d1 - d0 > DOMAINE[1] - DOMAINE[0] ? x.ticks(petit ? 4 : 7)
+      : petit ? [-10, 0, 10] : [-15, -10, -5, 0, 5, 10, 15];
     const g = gGrille.selectAll("g").data(graduations, (d) => d).join((e) => {
       const n = e.append("g").classed("zero", (d) => d === 0);
       n.append("line"); n.append("text").attr("text-anchor", "middle");
@@ -151,7 +159,7 @@ export function creerCascade(donnees) {
 
   function ecrireTextes(lignes) {
     const somme = (groupe) => d3.sum(lignes.filter((l) => l.groupe === groupe), (l) => l.variation);
-    d3.select("#cascade-lieu").text(`${LIEUX[etat.region]}, ${debut} à ${etat.annee}`);
+    d3.select("#cascade-lieu").text(`${lieu()}, ${debut} à ${etat.annee}`);
     d3.select("#cascade-bilan").html("").selectAll("span")
       .data([["fossile", "Fossile"], ["bas-carbone", "Bas-carbone"]]).join("span")
       .each(function ([groupe, nom]) {
@@ -165,7 +173,7 @@ export function creerCascade(donnees) {
     d3.select("#cascade-annee-texte").text(etat.annee);
 
     const table = d3.select("#cascade-tableau").html("");
-    table.append("caption").text(`${LIEUX[etat.region]}, en TWh`);
+    table.append("caption").text(`${lieu()}, en TWh`);
     table.append("thead").append("tr").selectAll("th")
       .data(["Énergie", debut, etat.annee, "Variation", "En % du total 2015"]).join("th").attr("scope", "col").text((d) => d);
     table.append("tbody").selectAll("tr").data(lignes).join("tr").attr("class", (l) => l.groupe)
@@ -211,7 +219,7 @@ export function creerCascade(donnees) {
     dessiner({ duree: 400 });
   });
   d3.selectAll("#cascade .bascule button").on("click", function () {
-    afficher({ region: this.dataset.region, visibles: 9, accent: null });
+    afficher({ region: this.dataset.region, visibles: 9, accent: null, pays: null });
   });
   new ResizeObserver(() => dessiner({ duree: 0, dejaVisibles: 9 })).observe(toile.node());
 
