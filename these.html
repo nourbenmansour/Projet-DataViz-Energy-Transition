@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse · Même planète, deux trajectoires</title>
+  <meta name="description" content="Les énergies s'ajoutent-elles toujours ? La thèse de Jean-Baptiste Fressoz face aux données, le rôle de la chaîne d'approvisionnement, et ce qui peut se passer d'ici 2050.">
+  <script src="js/commun/theme.js"></script>
+  <script src="js/commun/chargement.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tableau.css">
+  <script type="module" src="js/commun/cadre.js"></script>
+  <script defer src="lib/d3.min.js"></script>
+  <script type="module" src="js/pages/these.js"></script>
+</head>
+<body class="appli page-these" data-page="these">
+  <header class="these-tete">
+    <h1>Le passé condamne-t-il la transition&nbsp;?</h1>
+    <div class="these-onglets" role="tablist" aria-label="Étapes de l'argument">
+      <button type="button" role="tab" id="o-theorie" aria-controls="theorie">1. La théorie</button>
+      <button type="button" role="tab" id="o-chaine" aria-controls="chaine">2. La chaîne</button>
+      <button type="button" role="tab" id="o-effet" aria-controls="effet">3. Son effet</button>
+      <button type="button" role="tab" id="o-test" aria-controls="test">4. Le test</button>
+      <button type="button" role="tab" id="o-suite" aria-controls="suite">5. La suite</button>
+      <button type="button" role="tab" id="o-reponse" aria-controls="reponse">6. Notre réponse</button>
+    </div>
+  </header>
+
+  <main class="these">
+    <section class="these-vue" id="theorie" role="tabpanel" aria-labelledby="o-theorie">
+      <div class="these-texte">
+        <h2>Pour Fressoz, une énergie n'en a jamais remplacé une autre</h2>
+        <p>C'est la thèse de l'historien Jean-Baptiste Fressoz dans <cite>Sans transition</cite> (Seuil, 2024).</p>
+        <ul>
+          <li><strong>Tout s'ajoute.</strong> Le charbon n'a pas chassé le bois, le pétrole n'a pas chassé le charbon.</li>
+          <li><strong>Tout est lié.</strong> Il fallait du bois pour étayer les mines, et du charbon pour l'acier des puits de pétrole.</li>
+          <li><strong>Les parts trompent.</strong> Une énergie peut peser moins dans le total et brûler toujours plus.</li>
+        </ul>
+        <p class="these-retenir" id="retenir-theorie"></p>
+        <p class="note-carte">Résumé d'après des comptes rendus du livre, <a href="apropos.html#livre">cités dans À propos</a>.</p>
+      </div>
+      <div class="these-graphiques" id="place-accumulation"></div>
+    </section>
+
+    <section class="these-vue" id="chaine" role="tabpanel" aria-labelledby="o-chaine" hidden>
+      <div class="these-texte">
+        <h2>Même propre, une énergie sort des mines et des usines</h2>
+        <p>Un panneau ne brûle rien. Mais il faut extraire ses matériaux, les raffiner, puis le fabriquer. La Chine détient <strong>plus de 80&nbsp;%</strong> de chaque étape de fabrication, et produit plus de la moitié de l'électricité au charbon du monde.</p>
+        <p>En 2022, le charbon fournissait aussi <strong>plus de 60&nbsp;%</strong> de l'électricité utilisée pour fabriquer les panneaux. C'est le lien entre énergies dont parle Fressoz.</p>
+        <p class="these-retenir">Mais ce lien n'est pas une égalité&nbsp;: un panneau rembourse le CO₂ de sa fabrication en 4 à 8 mois, et dure 25 à 30 ans.</p>
+        <p class="note-carte">Source de ces chiffres : <a href="https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary">AIE, Solar PV Global Supply Chains</a> (2022).</p>
+      </div>
+      <div class="these-graphiques deux">
+        <figure><h3>Part de la Chine à chaque étape</h3><div class="toile" id="etapes-toile"></div>
+          <p class="note-carte">Raffinage : AIE (2025). Ventes : part des exportations mondiales en 2024, Atlas of Economic Complexity. Production : 2024, Ember.</p></figure>
+        <figure><h3>Minéraux pour construire 1&nbsp;MW</h3><div class="toile" id="materiaux-toile"></div>
+          <p class="note-carte">En kilos, sans l'acier ni l'aluminium, ni le combustible brûlé ensuite. Totaux lus sur un <a href="https://www.iea.org/data-and-statistics/charts/minerals-used-in-clean-energy-technologies-compared-to-other-power-generation-sources">graphique de l'AIE</a> (2021), arrondis.</p></figure>
+      </div>
+    </section>
+
+    <section class="these-vue" id="effet" role="tabpanel" aria-labelledby="o-effet" hidden>
+      <div class="these-texte">
+        <h2 id="effet-titre"></h2>
+        <p id="effet-texte"></p>
+        <p>Les pays qui achètent le plus de panneaux par habitant sont aussi ceux où le solaire progresse le plus.</p>
+        <p class="these-retenir">La dépendance change de nature. Sans livraison de gaz, une centrale s'arrête. Sans livraison de panneaux, ceux qui sont posés continuent&nbsp;: c'est la croissance qui s'arrête.</p>
+        <p class="note-carte">Un lien ne prouve pas une cause&nbsp;: les pays riches achètent plus de tout. Les Pays-Bas et la Slovénie revendent une partie de leurs achats.</p>
+      </div>
+      <div class="these-graphiques deux">
+        <figure><h3>Prix des panneaux et électricité solaire</h3><div class="toile" id="prix-toile"></div>
+          <p class="note-carte">Dollars de 2025 par watt : Our World in Data, d'après l'IRENA. Production : Ember.</p></figure>
+        <figure><h3>Panneaux achetés et solaire gagné, par habitant</h3><div class="toile" id="achats-toile"></div>
+          <p class="bilan"><span><i class="rond ue"></i>UE à 27</span><span><i class="rond"></i>Autres pays</span></p>
+          <p class="note-carte">Achats 2022-2024 : Atlas of Economic Complexity. Gain 2021-2024 : Ember. Échelles logarithmiques, Chine exclue.</p></figure>
+      </div>
+    </section>
+
+    <section class="these-vue" id="test" role="tabpanel" aria-labelledby="o-test" hidden>
+      <div class="these-texte">
+        <h2>Le fossile recule quand le bas-carbone pousse plus vite que la demande</h2>
+        <p>C'est notre test. Chaque année, on compare ce que la demande ajoute et ce que le bas-carbone ajoute. Ce qui manque est fourni par le fossile.</p>
+        <p class="these-retenir" id="test-retenir" aria-live="polite"></p>
+        <p id="test-suite"></p>
+      </div>
+      <div class="these-graphiques">
+        <figure>
+          <div class="these-commandes">
+            <div class="bascule" role="group" aria-label="Périmètre du test">
+              <button type="button" data-test="electricite" aria-pressed="true">Électricité</button>
+              <button type="button" data-test="energie" aria-pressed="false">Toute l'énergie</button>
+            </div>
+            <label><span class="sr">Lieu</span><select id="test-lieu">
+              <option value="MONDE">Monde</option><option value="UE27">Union européenne</option><option value="CHN">Chine</option><option value="IND">Inde</option><option value="USA">États-Unis</option>
+            </select></label>
+          </div>
+          <p class="bilan"><span><i class="cle-demande"></i>Demande en plus</span><span><i class="c-propre"></i>Bas-carbone en plus</span><span><b class="monte">▲</b> Fossile en hausse</span><span><b class="descend">▼</b> Fossile en baisse</span></p>
+          <div class="toile" id="test-toile"></div>
+          <p class="note-carte">Variation d'une année sur l'autre, en TWh. Électricité : Ember. Énergie : Our World in Data, d'après l'Energy Institute, nucléaire compté en chaleur.</p>
+          <details class="tableau"><summary>Voir les chiffres</summary><div class="defile"><table id="test-tableau"></table></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <section class="these-vue" id="suite" role="tabpanel" aria-labelledby="o-suite" hidden>
+      <div class="these-texte">
+        <h2>D'ici 2050, tout dépend de deux vitesses</h2>
+        <p>Choisissez la vitesse de la demande et celle du bas-carbone. Le fossile fournit le reste.</p>
+        <div class="simu-choix" role="group" aria-label="Scénarios">
+          <button type="button" data-scenario="tendance">Tendance</button>
+          <button type="button" data-scenario="stable">Demande stable</button>
+          <button type="button" data-scenario="double">Bas-carbone ×2</button>
+          <button type="button" data-scenario="crise">Crise des livraisons</button>
+        </div>
+        <label class="simu-reglage"><span>Demande, par an</span><output id="simu-demande-texte"></output>
+          <input type="range" id="simu-demande" min="-3" max="4" step="0.1"></label>
+        <label class="simu-reglage"><span>Bas-carbone, par an</span><output id="simu-propre-texte"></output>
+          <input type="range" id="simu-propre" min="0" max="15" step="0.1"></label>
+        <label class="simu-reglage"><span>Croissance perdue de 2028 à 2032, faute de livraisons</span><output id="simu-crise-texte"></output>
+          <input type="range" id="simu-crise" min="0" max="100" step="10"></label>
+        <p class="note-carte">Ce n'est pas une prévision&nbsp;: on prolonge deux taux constants à partir de 2025. La tendance est celle de 2015-2025. Passer à l'électricité réduit aussi la demande totale, car une voiture ou une pompe à chaleur électrique gaspille moins.</p>
+      </div>
+      <div class="these-graphiques">
+        <figure>
+          <div class="these-commandes">
+            <div class="bascule" role="group" aria-label="Périmètre du simulateur">
+              <button type="button" data-simu="energie" aria-pressed="true">Toute l'énergie</button>
+              <button type="button" data-simu="electricite" aria-pressed="false">Électricité</button>
+            </div>
+            <div class="bascule" role="group" aria-label="Échelle du simulateur">
+              <button type="button" data-simu-lieu="MONDE" aria-pressed="true">Monde</button>
+              <button type="button" data-simu-lieu="UE27" aria-pressed="false">UE à 27</button>
+            </div>
+          </div>
+          <p class="simu-resultat" id="simu-resultat" aria-live="polite"></p>
+          <p class="simu-detail" id="simu-detail"></p>
+          <div class="toile" id="simu-toile"></div>
+          <p class="note-carte">Pour comparer, l'<a href="https://www.iea.org/reports/world-energy-outlook-2025/executive-summary">AIE</a> (2025) a deux scénarios. Avec les politiques en place, le pétrole et le gaz montent jusqu'en 2050. Avec les politiques annoncées, le charbon passe son pic et le pétrole plafonne vers 2030.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="these-vue pleine" id="reponse" role="tabpanel" aria-labelledby="o-reponse" hidden>
+      <h2 class="these-position">Fressoz a raison sur le passé. Mais l'addition n'est pas une loi&nbsp;: dans l'électricité, elle commence à s'arrêter.</h2>
+      <div class="verdicts" id="verdicts"></div>
+      <div class="these-bas">
+        <div><h3>Ce qu'il faudrait</h3><ul id="conditions"></ul></div>
+        <div><h3>Ce qui nous ferait changer d'avis</h3><p id="doute"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="these-pied" aria-label="Étape précédente ou suivante">
+    <button type="button" id="these-avant">Précédent</button>
+    <span id="these-place" aria-live="polite"></span>
+    <button type="button" id="these-apres">Suivant</button>
+  </nav>
+</body>
+</html>

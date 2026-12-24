@@ -1,12 +1,13 @@
-import { creerBulles } from "./js/bulles.js";
-import { creerCarte } from "./js/carte.js";
-import { creerCascade } from "./js/cascade.js";
-import { creerFiche } from "./js/fiche.js";
-import { creerImportations } from "./js/importations.js";
-import { creerNuage } from "./js/nuage.js";
-import { creerPic } from "./js/pic.js";
-import { creerDependance } from "./js/dependance.js";
-import { creerTechnologies } from "./js/technologies.js";
+import { pagePrete } from "../commun/apparition.js";
+import { creerBulles } from "../graphiques/bulles.js";
+import { creerCarte } from "../graphiques/carte.js";
+import { creerCascade } from "../graphiques/cascade.js";
+import { creerFiche } from "../graphiques/fiche.js";
+import { creerImportations } from "../graphiques/importations.js";
+import { creerNuage } from "../graphiques/nuage.js";
+import { creerPic } from "../graphiques/pic.js";
+import { creerDependance } from "../graphiques/dependance.js";
+import { creerTechnologies } from "../graphiques/technologies.js";
 
 const BAS_CARBONE = ["nucleaire", "hydraulique", "eolien", "solaire", "autres"];
 
@@ -101,3 +102,4 @@ function observer() {
 }
 etroit.addEventListener("change", observer);
 observer();
+pagePrete();

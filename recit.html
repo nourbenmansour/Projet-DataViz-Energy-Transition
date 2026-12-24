@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le récit · Même planète, deux trajectoires</title>
+  <meta name="description" content="Les énergies propres remplacent-elles le fossile, ou s'y ajoutent-elles ? Le monde et l'Union européenne comparés, de 2015 à 2024.">
+  <script src="js/commun/chargement.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="lib/d3.min.js"></script>
+  <script defer src="lib/topojson-client.min.js"></script>
+  <script type="module" src="js/pages/recit.js"></script>
+</head>
+<body class="comprendre">
+  <nav class="menu" aria-label="Pages du site">
+    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
+    <ul>
+      <li><a href="index.html">Carte</a></li>
+      <li><a href="dashboard.html">Analyses</a></li>
+      <li><a href="pays.html">Pays</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+    </ul>
+  </nav>
+  <header class="ouverture">
+    <h1>Même planète, deux&nbsp;trajectoires</h1>
+    <p>L'éolien et le solaire battent des records. Mais remplacent-ils le charbon, le pétrole et le gaz, ou viennent-ils seulement s'y ajouter&nbsp;?</p>
+  </header>
+
+  <main>
+    <section class="scene" id="carte" aria-labelledby="carte-titre">
+      <h2 id="carte-titre">La carte change de couleur</h2>
+      <p class="chapo">Commençons par l'électricité, pays par pays. En brun, elle vient surtout du charbon, du gaz et du pétrole. En vert, elle vient surtout des renouvelables et du nucléaire.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="carte-1">
+            <h3>En 2000, le monde est coupé en deux</h3>
+            <p>Le Brésil et la France produisent déjà <strong>91&nbsp;%</strong> de leur électricité sans énergie fossile. La Chine est à 18&nbsp;%, l'Inde à 17&nbsp;%.</p>
+          </article>
+          <article class="etape" id="carte-2">
+            <h3>Vingt-quatre ans défilent</h3>
+            <p>La part bas-carbone mondiale passe de 35&nbsp;% à <strong>41&nbsp;%</strong>. La hausse est lente et inégale : la part recule dans 47 pays et territoires sur 192.</p>
+          </article>
+          <article class="etape" id="carte-3">
+            <h3>Les géants n'avancent pas au même pas</h3>
+            <p>La Chine fait plus que doubler sa part, de 18&nbsp;% à <strong>38&nbsp;%</strong>. Les États-Unis gagnent 13 points, l'Inde 6. Le Japon, lui, recule de 38&nbsp;% à 31&nbsp;%.</p>
+          </article>
+          <article class="etape" id="carte-4">
+            <h3>Rapprochons-nous de l'Europe</h3>
+            <p>En 2000, l'Union européenne est déjà à 48&nbsp;%. Mais seuls <strong>11 pays sur 27</strong> dépassent la moitié. La Pologne est à moins de 2&nbsp;%.</p>
+          </article>
+          <article class="etape" id="carte-5">
+            <h3>Cette fois, tout le monde avance</h3>
+            <p>L'Union atteint <strong>71&nbsp;%</strong> en 2024. Ses 27 pays ont tous progressé, et 22 dépassent la moitié.</p>
+          </article>
+          <article class="etape" id="carte-6">
+            <h3>Le Danemark a presque tout changé</h3>
+            <p>Il passe de 16&nbsp;% à <strong>89&nbsp;%</strong>. L'Estonie, le Portugal et le Luxembourg gagnent aussi plus de 50 points. Malte, Chypre et la Pologne restent sous un tiers.</p>
+            <p>Et ailleurs ? Cliquez sur un pays pour suivre son histoire.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="carte-lieu"></p>
+            <p class="bilan">Part bas-carbone de l'électricité produite</p>
+          </div>
+          <div class="toile" id="carte-toile"></div>
+          <div class="legende" id="carte-legende"></div>
+          <div class="fiche">
+            <div class="fiche-texte">
+              <label for="carte-pays">Pays suivi</label>
+              <select id="carte-pays"></select>
+              <p id="carte-phrase"></p>
+            </div>
+            <div class="courbe" id="carte-courbe"></div>
+          </div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">Europe</button>
+            </div>
+            <button type="button" class="lecture" id="carte-lecture">Lire depuis 2000</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="carte-annee" min="2000" max="2024" step="1" value="2000">
+              <output id="carte-annee-texte" for="carte-annee">2000</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="carte-tableau"></table></div>
+      </details>
+
+      <p class="transition-recit">Mais l'électricité n'est qu'une partie de l'énergie. Avec les carburants, le chauffage et l'industrie, la part bas-carbone tombe à <strong>13&nbsp;%</strong> dans le monde et <strong>27&nbsp;%</strong> dans l'Union européenne.</p>
+    </section>
+
+    <section class="scene" id="cascade" aria-labelledby="cascade-titre">
+      <h2 id="cascade-titre">Qui remplace qui ?</h2>
+      <p class="chapo">Chaque barre montre ce qu'une énergie a gagné ou perdu depuis 2015. Elle part de l'endroit où la précédente s'est arrêtée.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="cascade-1">
+            <h3>Dans le monde, le fossile grossit encore</h3>
+            <p>Entre 2015 et 2024, le charbon, le pétrole et le gaz ont <strong>tous les trois</strong> augmenté. Ensemble, ils ajoutent 12&nbsp;855&nbsp;TWh.</p>
+          </article>
+          <article class="etape" id="cascade-2">
+            <h3>Le bas-carbone progresse, mais moins</h3>
+            <p>Le solaire et l'éolien mènent la hausse. Au total, les énergies bas-carbone gagnent 6&nbsp;139&nbsp;TWh, soit <strong>un tiers</strong> de l'énergie supplémentaire.</p>
+          </article>
+          <article class="etape" id="cascade-3">
+            <h3>Alors tout s'additionne</h3>
+            <p>Le monde consomme <strong>13&nbsp;% d'énergie de plus</strong> qu'en 2015. À cette échelle, le propre s'ajoute au fossile : il ne le remplace pas encore.</p>
+          </article>
+          <article class="etape" id="cascade-4">
+            <h3>Dans l'Union européenne, le sens s'inverse</h3>
+            <p>Mêmes années, même échelle. Le fossile perd 1&nbsp;883&nbsp;TWh, et le <strong>charbon</strong> explique à lui seul les trois quarts de cette baisse.</p>
+          </article>
+          <article class="etape" id="cascade-5">
+            <h3>Le solaire et l'éolien montent, le nucléaire descend</h3>
+            <p>Sur le graphique, les deux mouvements s'annulent presque. Attention : le nucléaire est compté en chaleur, environ trois fois l'électricité qu'il produit.</p>
+            <p>En <strong>électricité produite</strong>, l'éolien et le solaire gagnent 435&nbsp;TWh, et le nucléaire n'en perd que 137.</p>
+          </article>
+          <article class="etape" id="cascade-6">
+            <h3>Un remplacement commencé, pas terminé</h3>
+            <p>Dans l'électricité européenne, le bas-carbone gagne 338&nbsp;TWh quand le fossile en perd 436. Le relais est en cours.</p>
+            <p>Mais l'énergie totale baisse aussi, de <strong>11&nbsp;%</strong>. Le recul du fossile ne vient donc pas seulement du remplacement.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="cascade-lieu" aria-live="polite"></p>
+            <p class="bilan" id="cascade-bilan"></p>
+          </div>
+          <div class="toile" id="cascade-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="cascade-lecture">Lire depuis 2015</button>
+            <label class="curseur">
+              <span class="sr">Année de fin</span>
+              <input type="range" id="cascade-annee" min="2015" max="2024" step="1" value="2024">
+              <output id="cascade-annee-texte" for="cascade-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres</summary>
+        <div class="defile"><table id="cascade-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="nuage" aria-labelledby="nuage-titre">
+      <h2 id="nuage-titre">Pays par pays : remplacer ou ajouter&nbsp;?</h2>
+      <p class="chapo">Chaque bulle est un pays, et sa taille suit l'énergie qu'il consomme. En 2015, toutes partent du centre. Une bulle qui descend brûle moins de fossile : le pays remplace. Une bulle qui monte en brûle plus : il ajoute.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="nuage-1">
+            <h3>En 2015, tout le monde part de zéro</h3>
+            <p>Voici les 30 pays qui consomment le plus d'énergie. Vers la droite, le bas-carbone progresse. Vers le bas, le fossile recule. Pour comparer, les deux sont mesurés par rapport à toute l'énergie consommée en 2015.</p>
+          </article>
+          <article class="etape" id="nuage-2">
+            <h3>Beaucoup montent</h3>
+            <p>Le Viêt Nam, l'Indonésie, l'Inde et la Chine ajoutent du bas-carbone, mais surtout du fossile. En Chine, le fossile ajouté équivaut à <strong>25&nbsp;%</strong> de l'énergie de 2015, le bas-carbone à 9&nbsp;%.</p>
+          </article>
+          <article class="etape" id="nuage-3">
+            <h3>D'autres descendent</h3>
+            <p>Le Royaume-Uni, le Japon et l'Allemagne brûlent environ un cinquième de fossile en moins. Le Brésil fait les deux à la fois : <strong>moins de fossile, plus de bas-carbone</strong>.</p>
+          </article>
+          <article class="etape" id="nuage-4">
+            <h3>Le compte n'y est pas</h3>
+            <p>Sur 30 pays, <strong>12 remplacent</strong>, 13 ajoutent et 5, dont les États-Unis, bougent à peine. Le monde entier monte : il ajoute l'équivalent de 9&nbsp;% de son énergie de 2015 en fossile, et seulement 4&nbsp;% en bas-carbone.</p>
+          </article>
+          <article class="etape" id="nuage-5">
+            <h3>En Europe, presque tout descend</h3>
+            <p><strong>24 pays sur 25</strong> brûlent moins de fossile qu'en 2015. Seule la Croatie en ajoute. L'Estonie, le Danemark et le Portugal en retirent plus d'un cinquième.</p>
+          </article>
+          <article class="etape" id="nuage-6">
+            <h3>Mais pas toujours vers la droite</h3>
+            <p>L'Union retire l'équivalent de 12&nbsp;% de son énergie de 2015 en fossile, mais n'ajoute <strong>même pas 1&nbsp;%</strong> en bas-carbone. Le solaire et l'éolien compensent à peine la baisse du nucléaire, en Allemagne et en France notamment.</p>
+            <p>La place laissée par le fossile vient donc surtout d'une consommation en baisse.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="nuage-lieu"></p>
+            <p class="bilan"><span><i class="rond remplacement"></i>Remplacement</span><span><i class="rond stable"></i>Stable</span><span><i class="rond ajout"></i>Ajout</span></p>
+          </div>
+          <div class="toile" id="nuage-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="nuage-lecture">Lire depuis 2015</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="nuage-annee" min="2015" max="2024" step="1" value="2024">
+              <output id="nuage-annee-texte" for="nuage-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="nuage-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="pic" aria-labelledby="pic-titre">
+      <h2 id="pic-titre">Qui a passé son pic&nbsp;?</h2>
+      <p class="chapo">Pour remplacer le fossile, il faut d'abord qu'il arrête de monter. Chaque courbe montre la consommation fossile d'un pays, en % de son record. Le point suit ce record : s'il s'arrête alors que la courbe continue, le pic est passé.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="pic-1">
+            <h3>En 2000, presque tout monte</h3>
+            <p>La Russie a déjà passé son record, en 1989. Partout ailleurs, la consommation fossile continue de grimper.</p>
+          </article>
+          <article class="etape" id="pic-2">
+            <h3>Les premiers pays s'arrêtent</h3>
+            <p>Les États-Unis passent leur pic en <strong>2007</strong>, le Japon en 2012, le Brésil en 2014, le Canada et la Corée du Sud en 2018.</p>
+          </article>
+          <article class="etape" id="pic-3">
+            <h3>D'autres sont encore au sommet</h3>
+            <p>La Chine, l'Inde, l'Iran, l'Arabie saoudite et l'Indonésie battent leur record en 2024. Le monde aussi : il n'a <strong>jamais brûlé autant</strong> de fossile.</p>
+          </article>
+          <article class="etape" id="pic-4">
+            <h3>L'Europe a passé le sien dès 1979</h3>
+            <p>L'Union, l'Allemagne et la France atteignent leur record la même année. En 2024, l'Union consomme <strong>30&nbsp;%</strong> de fossile en moins, l'Allemagne et la France plus de 40&nbsp;% en moins.</p>
+          </article>
+          <article class="etape" id="pic-5">
+            <h3>Tous les pays l'ont franchi</h3>
+            <p>Les 25 pays avec des données ont passé leur pic. Parmi les derniers : l'Espagne en 2007, la Belgique en 2008 et, plus tard que tous, les <strong>Pays-Bas en 2010</strong>.</p>
+            <p>Le pic est franchi, mais la descente reste lente : il reste 70&nbsp;% du record.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="pic-lieu"></p>
+            <p class="bilan"><span><i class="trait-fossile"></i>Consommation fossile, en % du record</span><span><i class="rond record-actuel"></i>Record récent</span><span><i class="rond record"></i>Pic passé</span></p>
+          </div>
+          <div class="toile" id="pic-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="pic-lecture">Lire depuis 2000</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="pic-annee" min="2000" max="2024" step="1" value="2024">
+              <output id="pic-annee-texte" for="pic-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="pic-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="bulles" aria-labelledby="bulles-titre">
+      <h2 id="bulles-titre">Plus riche, donc plus polluant ?</h2>
+      <p class="chapo">Chaque bulle est un pays, et sa taille suit sa population. Plus elle est à droite, plus ses habitants sont riches. Plus elle est haute, plus ils émettent de CO₂.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="bulles-1">
+            <h3>En 2000, la richesse se paie en CO₂</h3>
+            <p>Les États-Unis émettent <strong>21&nbsp;tonnes</strong> par habitant, la Chine 3&nbsp;tonnes, et l'Inde moins d'une tonne. Les pays pauvres sont en bas à gauche, les plus gros émetteurs à droite.</p>
+          </article>
+          <article class="etape" id="bulles-2">
+            <h3>La Chine et l'Inde prennent le même chemin</h3>
+            <p>En Chine, le PIB par habitant est multiplié par près de six, et le CO₂ par habitant par <strong>trois</strong>. L'Inde suit la même direction, mais reste à 2&nbsp;tonnes.</p>
+          </article>
+          <article class="etape" id="bulles-3">
+            <h3>Mais la règle n'est plus automatique</h3>
+            <p>Depuis 2000, 138 pays se sont enrichis. Parmi eux, 87 émettent plus de CO₂ par habitant, mais <strong>51 en émettent moins</strong>, comme les États-Unis et la France.</p>
+            <p>En 2024, un habitant de la Chine émet en moyenne deux fois plus qu'un habitant de la France.</p>
+          </article>
+          <article class="etape" id="bulles-4">
+            <h3>L'Europe partait de haut</h3>
+            <p>En 2000, l'Union européenne émet en moyenne 8,4&nbsp;tonnes par habitant, deux fois plus que le monde. L'Estonie dépasse 11&nbsp;tonnes et le Luxembourg approche 20.</p>
+          </article>
+          <article class="etape" id="bulles-5">
+            <h3>Presque toutes les bulles descendent</h3>
+            <p>Depuis 2000, les 27 pays de l'Union se sont <strong>tous enrichis</strong>. Pourtant, 24 émettent moins de CO₂ par habitant. Seules la Croatie, la Lituanie et la Lettonie émettent plus.</p>
+          </article>
+          <article class="etape" id="bulles-6">
+            <h3>Une bonne nouvelle, à nuancer</h3>
+            <p>L'Union est descendue à <strong>5,4&nbsp;tonnes</strong>, encore au-dessus de la moyenne mondiale de 4,7.</p>
+            <p>Et ce chiffre ne compte que le CO₂ émis sur son sol. Avec les produits importés, il remonte à 7,2&nbsp;tonnes.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="bulles-lieu"></p>
+            <p class="bilan"><span><i class="rond ue"></i>UE à 27</span><span><i class="rond"></i>Autres pays</span></p>
+          </div>
+          <div class="toile" id="bulles-toile"></div>
+          <div class="fiche large">
+            <div class="fiche-texte">
+              <label for="bulles-pays">Pays suivi</label>
+              <select id="bulles-pays"></select>
+            </div>
+            <p id="bulles-phrase"></p>
+          </div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">Europe</button>
+            </div>
+            <button type="button" class="lecture" id="bulles-lecture">Lire depuis 2000</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="bulles-annee" min="2000" max="2024" step="1" value="2000">
+              <output id="bulles-annee-texte" for="bulles-annee">2000</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="bulles-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="importations" aria-labelledby="importations-titre">
+      <h2 id="importations-titre">L'envers du décor</h2>
+      <p class="chapo">Un téléphone fabriqué en Chine et vendu en France pollue en Chine. Que se passe-t-il si l'on compte son CO₂ là où il est acheté&nbsp;?</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="importations-1">
+            <h3>D'abord, ce que chacun émet chez soi</h3>
+            <p>Ces 20 pays produisent <strong>80&nbsp;%</strong> du CO₂ mondial. Chaque point montre les émissions moyennes d'un habitant.</p>
+          </article>
+          <article class="etape" id="importations-2">
+            <h3>Maintenant, déplaçons le CO₂ des marchandises</h3>
+            <p>Les points glissent. La Chine baisse de 8,7 à <strong>7,7&nbsp;tonnes</strong>, car une partie de ses usines travaille pour l'étranger. Les États-Unis montent de 14,2 à 15,8.</p>
+          </article>
+          <article class="etape" id="importations-3">
+            <h3>Certains vendent leur CO₂, d'autres l'achètent</h3>
+            <p>La Chine, l'Inde et la Russie en exportent le plus. Le Royaume-Uni, lui, passe de 4,6 à <strong>7,1&nbsp;tonnes</strong>.</p>
+            <p>Au total, le monde ne change pas : ce que l'un retire, l'autre l'ajoute.</p>
+          </article>
+          <article class="etape" id="importations-4">
+            <h3>En Europe, des chiffres flatteurs</h3>
+            <p>Sur son sol, l'Union émet 5,4&nbsp;tonnes par habitant. La France et la Suède sont même sous les 4&nbsp;tonnes.</p>
+          </article>
+          <article class="etape" id="importations-5">
+            <h3>Presque tout le monde recule d'un cran</h3>
+            <p>Avec les échanges, <strong>26 pays sur 27</strong> voient leur chiffre monter. La France et la Suède passent à 6&nbsp;tonnes, et la Belgique fait plus que doubler. Seule la Pologne ne bouge pas.</p>
+          </article>
+          <article class="etape" id="importations-6">
+            <h3>La baisse est réelle, mais plus petite</h3>
+            <p>Depuis 2000, le CO₂ par habitant de l'Union a baissé de 36&nbsp;% sur son sol. En comptant les importations, il baisse encore, mais de <strong>26&nbsp;%</strong>.</p>
+            <p>L'Europe n'a donc pas seulement déplacé ses émissions. Elle en a aussi évité.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="importations-lieu"></p>
+            <p class="bilan" id="importations-mesure"></p>
+            <p class="bilan" id="importations-legende"><span><i class="rond vide"></i>Émis sur place</span><span><i class="rond importe"></i>Importe</span><span><i class="rond exporte"></i>Exporte</span></p>
+          </div>
+          <div class="toile" id="importations-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <div class="bascule" role="group" aria-label="Mesure">
+              <button type="button" data-mesure="sol">Sur place</button>
+              <button type="button" data-mesure="conso">Avec échanges</button>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="importations-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="dependance" aria-labelledby="dependance-titre">
+      <h2 id="dependance-titre">D'où vient l'énergie&nbsp;?</h2>
+      <p class="chapo">La scène précédente suivait le CO₂ caché dans les objets. Celle-ci suit le carburant lui-même. L'Arabie saoudite, neutre plus haut, devient ici l'un des plus gros exportateurs.</p>
+      <p class="chapo">Le charbon, le pétrole et le gaz se transportent : beaucoup de pays les achètent ailleurs. Le vent, le soleil et les centrales sont, eux, sur place. Chaque barre montre toute l'énergie d'un pays, et la part qu'il fait venir de l'étranger.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="dependance-1">
+            <h3>Certains achètent presque tout</h3>
+            <p>Le Japon importe <strong>86&nbsp;%</strong> de toute l'énergie qu'il consomme, la Corée du Sud 81&nbsp;%. L'Union européenne, 64&nbsp;%.</p>
+            <p>À l'autre bout, l'Arabie saoudite, la Russie ou l'Australie produisent plus de fossile qu'elles n'en brûlent : elles exportent.</p>
+          </article>
+          <article class="etape" id="dependance-2">
+            <h3>Les cartes se rebattent</h3>
+            <p>En 2000, les États-Unis importaient 29&nbsp;% de leur énergie. Avec le pétrole et le gaz de schiste, ils sont devenus <strong>exportateurs</strong>. Le Royaume-Uni fait le chemin inverse : la mer du Nord s'épuise, il importe 42&nbsp;%.</p>
+          </article>
+          <article class="etape" id="dependance-3">
+            <h3>La Chine et l'Inde dépendent de plus en plus</h3>
+            <p>Leur fossile augmente plus vite que leur production. La part importée passe de 6 à <strong>19&nbsp;%</strong> en Chine, de 28 à 41&nbsp;% en Inde.</p>
+          </article>
+          <article class="etape" id="dependance-4">
+            <h3>L'Europe achète son fossile ailleurs</h3>
+            <p>Dans 17 pays sur 24, plus de la moitié de toute l'énergie vient de l'étranger. Pour l'Union, c'est <strong>64&nbsp;%</strong> : le pétrole, le gaz et le charbon sont presque tous importés.</p>
+          </article>
+          <article class="etape" id="dependance-5">
+            <h3>Et sa production s'épuise</h3>
+            <p>Les Pays-Bas passent de 37 à <strong>77&nbsp;%</strong> d'énergie importée, la Pologne de 13 à 51&nbsp;%. Le Danemark exportait ; il importe 35&nbsp;%.</p>
+            <p>Depuis 2000, la part importée de l'Union est passée de 59 à 64&nbsp;%.</p>
+          </article>
+          <article class="etape" id="dependance-6">
+            <h3>Le bas-carbone, l'énergie d'ici</h3>
+            <p>Dans 7 pays, la part importée a baissé de plus de 5 points depuis 2000. Ils ne produisaient presque pas de fossile : chaque gain de bas-carbone y remplace du fossile acheté ailleurs. La Finlande passe de 67 à <strong>42&nbsp;%</strong>, le Portugal de 94 à 75&nbsp;%.</p>
+            <p>Remplacer le fossile, pour l'Europe, c'est aussi moins dépendre des autres.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="dependance-lieu"></p>
+            <p class="bilan"><span><i class="importe-cle"></i>Fossile importé</span><span><i class="local-cle"></i>Fossile produit sur place</span><span><i class="propre-cle"></i>Bas-carbone</span></p>
+          </div>
+          <div class="toile" id="dependance-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <button type="button" class="lecture" id="dependance-lecture">Lire depuis 2000</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="dependance-annee" min="2000" max="2024" step="1" value="2024">
+              <output id="dependance-annee-texte" for="dependance-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres par pays</summary>
+        <div class="defile haut"><table id="dependance-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="techno" aria-labelledby="techno-titre">
+      <h2 id="techno-titre">La nouvelle dépendance</h2>
+      <p class="chapo">Le vent et le soleil sont sur place, mais pas les panneaux ni les batteries qui les captent et les stockent. Qui les fabrique, et qui les achète&nbsp;? Chaque flux va d'un pays qui vend vers un pays qui achète ; son épaisseur suit la valeur échangée.</p>
+
+      <div class="recit">
+        <div class="etapes">
+          <article class="etape" id="techno-1">
+            <h3>Un vendeur domine</h3>
+            <p>En 2024, la Chine vend <strong>63&nbsp;%</strong> des panneaux et cellules solaires exportés dans le monde. Le Viêt Nam, la Thaïlande et la Malaisie suivent, loin derrière.</p>
+            <p>L'Union européenne achète 20&nbsp;% de ces exportations, les États-Unis 31&nbsp;%.</p>
+          </article>
+          <article class="etape" id="techno-2">
+            <h3>Même chose pour les batteries</h3>
+            <p>La Chine fournit <strong>67&nbsp;%</strong> des batteries lithium-ion exportées. La Corée du Sud, les États-Unis et le Japon se partagent une petite part. L'Union achète 26&nbsp;% du total.</p>
+          </article>
+          <article class="etape" id="techno-3">
+            <h3>Côté européen, un seul fournisseur</h3>
+            <p>Quand l'Union achète des panneaux hors de ses frontières, <strong>98&nbsp;%</strong> viennent de Chine.</p>
+            <p>Les Pays-Bas en reçoivent 35&nbsp;% : une partie repart ensuite vers d'autres pays européens.</p>
+          </article>
+          <article class="etape" id="techno-4">
+            <h3>Et pour les batteries, 86&nbsp;%</h3>
+            <p>La Corée du Sud, le Japon et les États-Unis ne fournissent que quelques pourcents. L'Allemagne achète à elle seule <strong>la moitié</strong> des batteries que l'Union importe.</p>
+          </article>
+          <article class="etape" id="techno-5">
+            <h3>Une dépendance en remplace une autre</h3>
+            <p>L'Europe achète presque tout son fossile à l'étranger, et presque tous ses panneaux et ses batteries à un seul pays.</p>
+            <p>La différence : un panneau acheté produit pendant des années, alors que le gaz doit être racheté chaque jour. La dépendance change de nature ; elle ne disparaît pas.</p>
+          </article>
+        </div>
+
+        <figure class="graphique">
+          <div class="entete">
+            <p class="lieu" id="techno-lieu"></p>
+            <p class="bilan" id="techno-total"></p>
+          </div>
+          <div class="toile" id="techno-toile"></div>
+          <div class="commandes">
+            <div class="bascule" role="group" aria-label="Échelle">
+              <button type="button" data-region="monde">Monde</button>
+              <button type="button" data-region="ue">UE à 27</button>
+            </div>
+            <div class="bascule" role="group" aria-label="Produit">
+              <button type="button" data-produit="solaire">Solaire</button>
+              <button type="button" data-produit="batteries">Batteries</button>
+            </div>
+            <button type="button" class="lecture" id="techno-lecture">Lire 2022 → 2024</button>
+            <label class="curseur">
+              <span class="sr">Année</span>
+              <input type="range" id="techno-annee" min="2022" max="2024" step="1" value="2024">
+              <output id="techno-annee-texte" for="techno-annee">2024</output>
+            </label>
+          </div>
+        </figure>
+      </div>
+
+      <details class="tableau">
+        <summary>Voir les chiffres</summary>
+        <div class="defile"><table id="techno-tableau"></table></div>
+      </details>
+    </section>
+
+    <section class="scene" id="fiche" aria-labelledby="fiche-titre">
+      <h2 id="fiche-titre">Et votre pays&nbsp;?</h2>
+      <p class="chapo">Choisissez un pays pour lui poser toutes les questions de cette page.</p>
+      <div class="commandes fiche-choix">
+        <div class="bascule" role="group" aria-label="Choix rapide">
+          <button type="button" data-pays="MONDE">Monde</button>
+          <button type="button" data-pays="UE27">UE à 27</button>
+          <button type="button" data-pays="FRA">France</button>
+        </div>
+        <label for="fiche-pays" class="sr">Pays</label>
+        <select id="fiche-pays"></select>
+      </div>
+      <div aria-live="polite">
+        <h3 id="fiche-titre-reponse"></h3>
+        <p id="fiche-reponse"></p>
+      </div>
+      <div class="fiche-grille" id="fiche-graphiques"></div>
+      <p class="note">Dans l'énergie totale, le nucléaire est compté en chaleur, soit environ trois fois son électricité. Une centrale qui ferme, comme en Allemagne, fait donc beaucoup baisser le bas-carbone sur ce graphique, même si la part bas-carbone de l'électricité augmente.</p>
+    </section>
+
+    <section class="scene conclusion" aria-labelledby="conclusion-titre">
+      <h2 id="conclusion-titre">Alors, remplacer ou ajouter&nbsp;?</h2>
+      <div class="reponses">
+        <div>
+          <h3>Dans le monde, ajouter</h3>
+          <p>Depuis 2015, le bas-carbone n'a couvert qu'un tiers de l'énergie supplémentaire. Le charbon, le pétrole et le gaz ont tous augmenté.</p>
+          <p>Parmi les 30 plus gros consommateurs, <strong>13 ajoutent encore du fossile</strong>, dont la Chine et l'Inde, et le monde bat son record en 2024. Le pic mondial n'est pas encore passé.</p>
+        </div>
+        <div>
+          <h3>Dans l'Union européenne, commencer à remplacer</h3>
+          <p>Le fossile recule, et l'électricité est bas-carbone à 71&nbsp;%. Mais le bas-carbone ne couvre que 27&nbsp;% de toute l'énergie, et une partie du CO₂ consommé est émise ailleurs.</p>
+          <p>Son fossile est importé à près de 90&nbsp;% : remplacer, c'est aussi dépendre moins des autres. Mais ses panneaux et ses batteries viennent presque tous de Chine.</p>
+          <p>24 pays sur 25 brûlent moins de fossile qu'en 2015. L'Union a passé son pic dès 1979, mais n'en est qu'à <strong>−30&nbsp;%</strong> : la descente reste lente.</p>
+        </div>
+      </div>
+      <p class="transition-recit">La prochaine fois qu'une énergie propre bat un record, posez la question qui compte : de combien le fossile a-t-il baissé&nbsp;?</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sources : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Ember et le Global Carbon Project ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a> ; commerce des panneaux et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab) ; frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  </footer>
+</body>
+</html>

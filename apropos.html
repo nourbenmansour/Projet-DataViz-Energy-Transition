@@ -5,28 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>À propos · Même planète, deux trajectoires</title>
   <meta name="description" content="Le projet, l'équipe, les sources et la méthode de « Même planète, deux trajectoires ».">
-  <link rel="stylesheet" href="style.css">
+  <script src="js/commun/theme.js"></script>
+  <script src="js/commun/chargement.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tableau.css">
+  <script defer src="lib/d3.min.js"></script>
+  <script type="module" src="js/commun/cadre.js"></script>
+  <script type="module">import { pagePrete } from "./js/commun/apparition.js"; pagePrete();</script>
 </head>
-<body class="page-apropos">
-  <nav class="menu" aria-label="Pages du site">
-    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
-    <ul>
-      <li><a href="index.html">Comprendre</a></li>
-      <li><a href="dashboard.html">Explorer</a></li>
-      <li><a href="pays.html">Votre pays</a></li>
-      <li><a href="apropos.html" aria-current="page">À propos</a></li>
-    </ul>
-  </nav>
+<body class="appli page-apropos" data-page="apropos">
   <main class="scene apropos">
     <h1>À propos</h1>
 
     <h2>Le projet</h2>
     <p>Chaque année, l'éolien et le solaire battent des records. Mais une énergie propre ne fait baisser les émissions que si elle prend la place du charbon, du pétrole ou du gaz. Ce site pose la question, pour le monde et pour l'Union européenne : <strong>les énergies propres remplacent-elles le fossile, ou s'y ajoutent-elles&nbsp;?</strong></p>
     <ul>
-      <li><a href="index.html">Comprendre</a> raconte la réponse, étape par étape, en faisant défiler la page.</li>
-      <li><a href="dashboard.html">Explorer</a> réunit les graphiques sur une page, avec l'échelle, l'année et le pays au choix.</li>
-      <li><a href="pays.html">Votre pays</a> pose toutes ces questions à un seul pays.</li>
+      <li><a href="index.html">Carte</a> : six indicateurs par pays, ou les échanges d'énergie et leurs routes, par année, mois, semaine ou jour selon les données.</li>
+      <li><a href="these.html">Thèse</a> : notre point de vue en six écrans, avec un simulateur jusqu'en 2050.</li>
+      <li><a href="dashboard.html">Analyses</a> : tous les graphiques, pilotés par les mêmes filtres.</li>
+      <li><a href="pays.html">Pays</a> : la fiche complète d'un pays.</li>
+      <li><a href="recit.html">Récit</a> : la même réponse racontée étape par étape.</li>
     </ul>
+
+    <h2 id="public">Pour qui, et pour quoi faire</h2>
+    <p>Le site s'adresse à des étudiants, des citoyens curieux et des journalistes non spécialistes. Ils connaissent les mots «&nbsp;renouvelable&nbsp;» et «&nbsp;CO₂&nbsp;», mais pas toujours la différence entre une part et un volume. Les enseignants peuvent aussi s'en servir comme support. Il permet de&nbsp;:</p>
+    <ol class="taches">
+      <li><strong>Mesurer</strong> quelle part de la demande en plus est couverte par le bas-carbone. <a href="these.html#test">Essayer</a></li>
+      <li><strong>Repérer</strong> les pays qui remplacent le fossile et ceux qui en ajoutent. <a href="dashboard.html#nuage">Essayer</a></li>
+      <li><strong>Savoir</strong> quels grands pays ont passé leur pic de fossile, et quand. <a href="dashboard.html#pic">Essayer</a></li>
+      <li><strong>Suivre</strong> d'où viennent l'énergie, les panneaux et les batteries d'un pays, et par quelles routes. <a href="index.html#flux=solaire&amp;pays=FRA">Essayer</a></li>
+      <li><strong>Simuler</strong> la fermeture d'un détroit, et voir qui elle touche. <a href="index.html#flux=petrole&amp;ferme=ormuz">Essayer</a></li>
+    </ol>
+
+    <h2 id="livre">Un livre pour éclairer la question</h2>
+    <p>Jean-Baptiste Fressoz, <cite>Sans transition. Une nouvelle histoire de l'énergie</cite>, Seuil, coll. «&nbsp;Écocène&nbsp;», 2024. L'historien y défend deux idées&nbsp;:</p>
+    <ul>
+      <li><strong>Les énergies s'additionnent.</strong> Le charbon n'a pas remplacé le bois, le pétrole n'a pas remplacé le charbon. Chaque énergie a même besoin des autres&nbsp;: il a fallu beaucoup de bois pour étayer les mines de charbon.</li>
+      <li><strong>Les parts trompent.</strong> Dans un graphique en pourcentages, le bois puis le charbon semblent disparaître. En volumes, ils sont toujours là.</li>
+    </ul>
+    <p>Notre graphique <a href="dashboard.html#accumulation">Deux siècles d'énergie</a> permet de comparer les deux lectures. Il confirme l'empilement&nbsp;: charbon, pétrole et gaz sont tous à leur record en 2024. Une nuance&nbsp;: la biomasse traditionnelle est un peu sous son niveau de 2000.</p>
+    <p>Le livre est aussi discuté. Des lecteurs lui reprochent de ne pas proposer de scénario de rechange, ou de trop miser sur les volumes. Et le passé ne décide pas de la suite&nbsp;: dans l'Union européenne, l'électricité fossile a baissé d'un tiers depuis 2015. Nous nous appuyons sur <a href="https://laviedesidees.fr/Fressoz-Sans-transition">le compte rendu de La Vie des idées</a>, <a href="https://legrandcontinent.eu/fr/2024/02/22/une-monde-sans-transition-une-conversation-avec-jean-baptiste-fressoz/">l'entretien du Grand Continent</a> et <a href="https://jacobin.com/2026/01/fressoz-review-energy-production-socialism">la critique de Jacobin</a>.</p>
 
     <h2>L'équipe</h2>
     <p>Projet de Data Visualisation, M2, Université Lyon 1, 2026-2027. Groupe 14 : Mohamed Nour Ben Salah, Nour Ben Mansour, Wissal Oueslati.</p>
@@ -34,14 +52,52 @@
     <h2>Les données</h2>
     <ul>
       <li>Énergie et CO₂ : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Ember et le Global Carbon Project.</li>
+      <li>Énergie mondiale depuis 1800 : <a href="https://ourworldindata.org/grapher/global-energy-substitution">Our World in Data</a>, d'après Vaclav Smil (2017) et l'Energy Institute (2026).</li>
+      <li>Production d'électricité et CO₂ par kWh : <a href="https://ember-energy.org/data/yearly-electricity-data/">Ember</a>, CC BY 4.0. Pour quelques petits pays, ses chiffres diffèrent de ceux d'Our World in Data.</li>
+      <li>Raffinage des minéraux : <a href="https://www.iea.org/data-and-statistics/data-product/critical-minerals-dataset">Agence internationale de l'énergie</a> (2025), CC BY 4.0. Les parts sont lues sur un graphique publié, à un point près.</li>
+      <li>Prix des panneaux : <a href="https://ourworldindata.org/grapher/solar-pv-prices">Our World in Data</a>, d'après l'IRENA. Fabrication des panneaux et minéraux par mégawatt : <a href="https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary">AIE</a> (2021 et 2022).</li>
       <li>PIB par habitant : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a>, en dollars internationaux de 2021.</li>
-      <li>Commerce des panneaux solaires et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab), d'après UN Comtrade.</li>
+      <li>Commerce des panneaux solaires et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab), d'après UN Comtrade. Même source pour le pétrole, le gaz et le charbon entre pays du monde, de 2000 à 2024.</li>
+      <li>Gaz et pétrole livrés à l'Union, par mois : <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gasm/default/table">Eurostat</a>. Le gaz est compté au nom du dernier pays traversé.</li>
+      <li>Électricité entre pays d'Europe, par jour : <a href="https://www.energy-charts.info/">Energy-Charts</a> (Fraunhofer ISE), CC BY 4.0.</li>
+      <li>Électricité bas-carbone par mois et exportations chinoises de panneaux : <a href="https://ember-energy.org/data/">Ember</a>, CC BY 4.0. Exportations chinoises de batteries par mois : <a href="https://comtradeplus.un.org/">UN Comtrade</a>.</li>
+      <li>CO₂ par jour : <a href="https://carbonmonitor.org/">Carbon Monitor</a>, des estimations pour 34 pays.</li>
+      <li>Routes maritimes : calculées avec <a href="https://github.com/genthalili/searoute-py">searoute</a> (Apache 2.0) entre les principaux ports, que nous avons placés à la main.</li>
       <li>Frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</li>
     </ul>
-    <p>La dernière année est 2024. L'Union européenne est l'UE à 27. Dans les données d'énergie, le nucléaire et les combustibles sont comptés en chaleur produite, l'éolien, le solaire et l'hydraulique en électricité produite : le nucléaire pèse donc environ trois fois son électricité.</p>
+    <p>La dernière année est 2024, sauf dans Thèse, qui va jusqu'en 2025, et dans les séries par mois, semaine ou jour, qui vont jusqu'à la fin de 2026 quand la source le permet. L'Union européenne est l'UE à 27. Dans les données d'énergie, le nucléaire et les combustibles sont comptés en chaleur produite, l'éolien, le solaire et l'hydraulique en électricité produite : le nucléaire pèse donc environ trois fois son électricité.</p>
+
+    <h2 id="choix">Nos choix de visualisation</h2>
+    <ul>
+      <li><strong>Orangé pour le fossile, vert pour le bas-carbone</strong>, partout. Les couleurs voisines ont été testées pour les daltoniens.</li>
+      <li><strong>Une position plutôt qu'une surface</strong> quand il faut comparer&nbsp;: barres, courbes et nuages de points. La carte sert à situer, pas à mesurer.</li>
+      <li><strong>Des volumes avant des parts</strong>, car une part peut baisser pendant que la consommation monte.</li>
+      <li><strong>Cinq classes de couleur</strong> sur la carte, avec le nombre de pays dans chacune, plutôt qu'un dégradé difficile à lire.</li>
+      <li><strong>Un seul geste</strong>&nbsp;: cliquer un pays le fait suivre par tous les graphiques.</li>
+    </ul>
+
+    <h2 id="forts">Points forts et originalité</h2>
+    <ul>
+      <li>Une question et une réponse défendue, pas seulement des chiffres.</li>
+      <li>Les échanges d'énergie posés sur de vraies routes maritimes, avec des détroits que l'on peut fermer.</li>
+      <li>Une frise qui descend de l'année au jour quand les données existent, et qui le dit quand elles n'existent pas.</li>
+      <li>Un simulateur jusqu'en 2050, avec une crise des livraisons.</li>
+      <li>Chaque vue de la carte et des analyses a son adresse&nbsp;: on peut partager exactement ce qu'on voit.</li>
+    </ul>
+
+    <h2 id="limites">Limites et perspectives</h2>
+    <ul>
+      <li>Le nucléaire est compté en chaleur, ce qui le grossit dans l'énergie totale.</li>
+      <li>Entre pays du monde, le commerce est mesuré en dollars, et seulement de 2022 à 2024 pour les panneaux et les batteries. Quand les prix chutent, la valeur baisse même si les quantités montent.</li>
+      <li>Les routes sont le plus court chemin en mer entre de grands ports. Ce ne sont pas des navires suivis&nbsp;: depuis fin 2023, beaucoup évitent la mer Rouge.</li>
+      <li>Toutes les données n'existent pas par jour ou par mois. Les séries mensuelles de panneaux et de batteries ne couvrent que les ventes de la Chine.</li>
+      <li>Le simulateur prolonge des taux constants&nbsp;: il aide à raisonner, il ne prédit pas.</li>
+      <li>L'assistant répond avec des règles. La suite serait de le relier à un vrai modèle de langage.</li>
+      <li>Autres pistes&nbsp;: les mines en plus du raffinage, et des tests avec plus d'utilisateurs.</li>
+    </ul>
 
     <h2>Le code</h2>
-    <p>Le site est fait en HTML, CSS et JavaScript avec D3. Les données sont préparées par des scripts Python. Tout est sur <a href="https://github.com/nourbenmansour/Projet-DataViz-Energy-Transition">GitHub</a>, avec le rapport qui détaille chaque graphique.</p>
+    <p>Le site est fait en HTML, CSS et JavaScript avec D3. Les données sont préparées par des scripts Python. Tout est sur <a href="https://github.com/nourbenmansour/Projet-DataViz-Energy-Transition">GitHub</a>, avec le rapport qui détaille chaque graphique. Pour présenter le site en six minutes, ouvrez le <a href="index.html?soutenance">mode soutenance</a>.</p>
 
     <h2>Touche d'IA</h2>
     <p>Un assistant d'IA générative a aidé à améliorer la structure de la page et les animations des graphiques. La question, le choix des données et les chiffres cités sont ceux du groupe, qui a relu et vérifié le résultat.</p>

@@ -5,20 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Votre pays · Même planète, deux trajectoires</title>
   <meta name="description" content="La fiche d'un pays : électricité, énergie, CO₂ et richesse, de 2000 à 2024.">
-  <link rel="stylesheet" href="style.css">
+  <script src="js/commun/theme.js"></script>
+  <script src="js/commun/chargement.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tableau.css">
+  <script type="module" src="js/commun/cadre.js"></script>
   <script defer src="lib/d3.min.js"></script>
-  <script type="module" src="pays.js"></script>
+  <script type="module" src="js/pages/pays.js"></script>
 </head>
-<body class="page-pays">
-  <nav class="menu" aria-label="Pages du site">
-    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
-    <ul>
-      <li><a href="index.html">Comprendre</a></li>
-      <li><a href="dashboard.html">Explorer</a></li>
-      <li><a href="pays.html" aria-current="page">Votre pays</a></li>
-      <li><a href="apropos.html">À propos</a></li>
-    </ul>
-  </nav>
+<body class="appli page-pays" data-page="pays">
   <main>
     <section class="scene" id="fiche" aria-labelledby="fiche-titre">
       <h2 id="fiche-titre">Et votre pays&nbsp;?</h2>

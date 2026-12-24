@@ -370,3 +370,29 @@ footer p { max-width: 68ch; font-size: .95rem; color: var(--encre-2); }
 .apropos ul { padding-left: 1.2rem; margin: 0 0 1em; }
 .apropos li { margin-bottom: .4rem; }
 #tdb-fiche { margin-left: .4rem; }
+
+/* Écran de chargement (js/commun/chargement.js) et entrée des graphiques (js/commun/apparition.js) */
+.chargement { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; background: var(--fond); color: var(--encre); font-family: var(--texte); transition: opacity 240ms ease; }
+.chargement.parti { opacity: 0; pointer-events: none; }
+.chargement-motif { width: min(17rem, 70vw); overflow: hidden; text-align: center; animation: montrer 200ms 250ms ease backwards; }
+.chargement.premiere .chargement-motif { animation-delay: 0ms; }
+.chargement-volet { overflow: hidden; border-bottom: 1.5px solid var(--trait); animation: volet 1500ms infinite; }
+.chargement svg { display: block; width: 100%; animation: contre-volet 1500ms infinite; }
+.chargement path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.chargement .fossile { stroke: var(--fossile); }
+.chargement .propre { stroke: var(--bas-carbone); }
+.chargement p { margin: 0; }
+.chargement-titre { margin-top: 1rem !important; font-weight: 650; font-size: 1.05rem; }
+.chargement-texte { font-size: .9rem; color: var(--encre-2); }
+.chargement button { font: inherit; color: var(--encre); background: none; border: 1px solid currentColor; border-radius: 99px; padding: .3rem .9rem; margin-top: .6rem; cursor: pointer; }
+.chargement.echec .chargement-volet, .chargement.echec svg { animation: none; }
+.chargement.echec svg { opacity: .35; }
+/* Les deux mouvements s'annulent : la courbe reste en place, seul le bord du volet avance. */
+@keyframes volet { 0% { transform: translateX(-100%); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); } 64% { transform: none; opacity: 1; } 84% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes contre-volet { 0% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); } 64%, 100% { transform: none; } }
+@keyframes montrer { from { opacity: 0; } }
+.en-attente svg, .en-attente .ens-rangs { opacity: 0; }
+.voile-carte { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.voile-carte i { position: absolute; inset: 0 0 0 -30%; background: linear-gradient(to right, transparent, var(--mer, var(--fond)) 23%); will-change: transform; }
+@media print { .chargement, .voile-carte { display: none; } .en-attente svg, .en-attente .ens-rangs { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chargement-volet, .chargement svg { animation: none; } }

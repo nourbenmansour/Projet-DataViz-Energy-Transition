@@ -3,58 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explorer · Même planète, deux trajectoires</title>
+  <title>Analyses · Même planète, deux trajectoires</title>
   <meta name="description" content="Tous les graphiques de « Même planète, deux trajectoires » sur une seule page, pilotés par l'échelle, l'année et le pays.">
-  <link rel="stylesheet" href="style.css">
+  <script src="js/commun/theme.js"></script>
+  <script src="js/commun/chargement.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tableau.css">
+  <script type="module" src="js/commun/cadre.js"></script>
   <script defer src="lib/d3.min.js"></script>
   <script defer src="lib/topojson-client.min.js"></script>
-  <script type="module" src="dashboard.js"></script>
+  <script type="module" src="js/pages/dashboard.js"></script>
 </head>
-<body class="tdb">
-  <nav class="menu" aria-label="Pages du site">
-    <a class="menu-marque" href="index.html">Même planète, deux trajectoires</a>
-    <ul>
-      <li><a href="index.html">Comprendre</a></li>
-      <li><a href="dashboard.html" aria-current="page">Explorer</a></li>
-      <li><a href="pays.html">Votre pays</a></li>
-      <li><a href="apropos.html">À propos</a></li>
-    </ul>
-  </nav>
+<body class="appli tdb" data-page="analyses">
   <header class="tdb-tete">
     <div class="tdb-titre">
-      <h1>Explorer les données</h1>
-      <p>Choisissez l'échelle, l'année et un pays : tous les graphiques suivent. <a id="tdb-fiche" href="pays.html" hidden></a></p>
+      <h1 class="sr">Analyses</h1>
+      <div class="these-onglets" role="tablist" aria-label="Thèmes">
+        <button type="button" role="tab" data-vue="ensemble" aria-controls="vue-ensemble">Vue d'ensemble</button>
+        <button type="button" role="tab" data-vue="energie" aria-controls="vue-energie">Énergie</button>
+        <button type="button" role="tab" data-vue="electricite" aria-controls="vue-electricite">Électricité</button>
+        <button type="button" role="tab" data-vue="co2" aria-controls="vue-co2">CO₂</button>
+        <button type="button" role="tab" data-vue="dependances" aria-controls="vue-dependances">Dépendances</button>
+      </div>
     </div>
     <div class="commandes tdb-filtres">
+      <label class="tdb-pays">
+        <span class="sr">Suivre un pays</span>
+        <select id="tdb-pays"><option value="">Suivre un pays</option></select>
+      </label>
+      <p class="tdb-suivi" id="tdb-suivi" hidden><a id="tdb-fiche" href="pays.html">Fiche</a><button type="button" id="tdb-oublier" aria-label="Ne plus suivre ce pays">×</button></p>
       <div class="bascule" role="group" aria-label="Échelle de tout le tableau de bord">
         <button type="button" data-tdb-region="monde" aria-pressed="true">Monde</button>
         <button type="button" data-tdb-region="ue" aria-pressed="false">UE à 27</button>
       </div>
+      <button type="button" class="tdb-lire" id="tdb-lire">Lire</button>
       <label class="curseur">
-        <span>Année</span>
+        <span class="sr">Année</span>
         <input type="range" id="tdb-annee" min="2000" max="2024" step="1" value="2024">
         <output id="tdb-annee-texte" for="tdb-annee">2024</output>
-      </label>
-      <label class="tdb-pays">
-        <span>Pays</span>
-        <select id="tdb-pays"><option value="">Aucun</option></select>
       </label>
     </div>
   </header>
 
   <main>
-    <section class="tdb-chiffres" aria-label="Chiffres clés" aria-live="polite">
-      <p class="tdb-chiffres-titre" id="tdb-chiffres-titre"></p>
-      <div class="tdb-tuiles" id="tdb-tuiles"></div>
-    </section>
-    <div class="tdb-grille" id="tdb-grille">
-      <p class="tdb-chargement">Chargement des graphiques…</p>
+    <div class="tdb-vue ens" id="vue-ensemble">
+      <section class="ens-carte ens-tete" aria-live="polite">
+        <p class="sous-titre" id="ens-lieu"></p>
+        <p class="ens-valeur" id="ens-valeur"></p>
+        <p class="ens-titre" id="ens-titre"></p>
+        <p class="ens-phrase" id="ens-phrase"></p>
+        <div class="ens-autres" id="ens-autres" role="group" aria-label="Indicateur"></div>
+      </section>
+      <section class="ens-carte ens-large">
+        <h2>Trajectoire</h2>
+        <p class="sous-titre">La zone claire contient 8 pays sur 10. Cliquez une année.</p>
+        <div class="ens-toile" id="ens-courbe"></div>
+      </section>
+      <section class="ens-carte" id="ens-haut"><h2></h2><p class="sous-titre"></p><ol class="ens-rangs"></ol></section>
+      <section class="ens-carte" id="ens-bas"><h2></h2><p class="sous-titre"></p><ol class="ens-rangs"></ol></section>
+      <section class="ens-carte" id="ens-tiers"><h2></h2><p class="sous-titre"></p><ol class="ens-rangs"></ol></section>
+      <section class="ens-carte ens-large">
+        <h2 id="ens-essaim-titre"></h2>
+        <p class="sous-titre" id="ens-essaim-texte"></p>
+        <div class="ens-toile" id="ens-essaim"></div>
+      </section>
+      <section class="ens-carte" id="ens-flux">
+        <h2></h2><p class="sous-titre"></p>
+        <div class="bascule" role="group" aria-label="Produit"><button type="button" data-produit-flux="solaire">Panneaux</button><button type="button" data-produit-flux="batteries">Batteries</button></div>
+        <ol class="ens-rangs"></ol>
+        <p class="ens-phrase">Flux de plus de 20 millions de dollars. <a id="ens-flux-carte" href="index.html">Voir ces flux sur la carte</a></p>
+      </section>
     </div>
-    <p class="tdb-note">Les filtres du haut s'appliquent à tous les graphiques. Chaque graphique garde aussi ses propres boutons. Le curseur couvre 2000 à 2024, comme tous les graphiques. La cascade et le nuage mesurent l'évolution depuis 2015 : avant 2015, ils restent sur 2015.</p>
+    <div class="tdb-vue" id="vue-energie" hidden></div>
+    <div class="tdb-vue" id="vue-electricite" hidden></div>
+    <div class="tdb-vue" id="vue-co2" hidden></div>
+    <div class="tdb-vue" id="vue-dependances" hidden></div>
   </main>
 
+  <!-- Graphiques propres à cette page ; les autres viennent de recit.html. -->
+  <template id="modeles">
+    <section id="accumulation">
+      <figure class="graphique">
+        <div class="entete">
+          <p class="lieu" id="accumulation-lieu"></p>
+          <p class="constat"></p>
+          <p class="bilan"></p>
+        </div>
+        <div class="toile" id="accumulation-toile"></div>
+        <div class="commandes"><div class="bascule" role="group" aria-label="Unité, énergie depuis 1800">
+          <button type="button" data-mode="volumes" aria-pressed="true">Volumes</button>
+          <button type="button" data-mode="parts" aria-pressed="false">Parts</button>
+        </div></div>
+        <p class="note-carte">Biomasse traditionnelle : bois de feu, charbon de bois et résidus agricoles. Elle a un peu baissé depuis son record de 2000. C'est une estimation, que la source laisse constante depuis 2015. Avant 1965, il n'y a qu'un point tous les dix ans. Source : <a href="https://ourworldindata.org/grapher/global-energy-substitution">Our World in Data</a>, d'après Smil (2017) et l'Energy Institute (2026).</p>
+      </figure>
+      <details class="tableau"><summary>Voir les chiffres</summary><div class="defile"><table id="accumulation-tableau"></table></div></details>
+    </section>
+    <section id="electricite">
+      <figure class="graphique">
+        <div class="entete">
+          <p class="lieu" id="electricite-lieu"></p>
+          <p class="constat"></p>
+          <p class="bilan"></p>
+        </div>
+        <div class="toile" id="electricite-toile"></div>
+        <div class="commandes"><div class="bascule" role="group" aria-label="Unité, électricité">
+          <button type="button" data-mode="volumes" aria-pressed="true">Volumes</button>
+          <button type="button" data-mode="parts" aria-pressed="false">Parts</button>
+        </div></div>
+        <p class="note-carte">Source : <a href="https://ember-energy.org/data/yearly-electricity-data/">Ember</a>.</p>
+      </figure>
+      <details class="tableau"><summary>Voir les chiffres</summary><div class="defile"><table id="electricite-tableau"></table></div></details>
+    </section>
+    <section id="intensite">
+      <figure class="graphique">
+        <div class="entete">
+          <p class="lieu" id="intensite-lieu"></p>
+          <p class="constat"></p>
+        </div>
+        <div class="toile" id="intensite-toile"></div>
+        <p class="note-carte">Fabrication des centrales et extraction des combustibles comprises. Source : <a href="https://ember-energy.org/data/yearly-electricity-data/">Ember</a>.</p>
+      </figure>
+      <details class="tableau"><summary>Voir les chiffres</summary><div class="defile"><table id="intensite-tableau"></table></div></details>
+    </section>
+    <section id="mineraux">
+      <figure class="graphique">
+        <div class="entete">
+          <p class="lieu" id="mineraux-lieu">Monde, dernière année connue en 2025</p>
+          <p class="constat"></p>
+          <p class="bilan"><span><i class="barre-cle CHN"></i>Chine</span><span><i class="barre-cle IDN"></i>Indonésie</span></p>
+        </div>
+        <div class="toile" id="mineraux-toile"></div>
+        <p class="note-carte">Parts lues sur un graphique publié, à un point près. Source : <a href="https://www.iea.org/data-and-statistics/charts/share-of-top-refining-country-for-20-energy-related-minerals">Agence internationale de l'énergie</a> (2025), CC BY 4.0.</p>
+      </figure>
+      <details class="tableau"><summary>Voir les chiffres</summary><div class="defile"><table id="mineraux-tableau"></table></div></details>
+    </section>
+  </template>
+
   <footer>
-    <p>Sources : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Ember et le Global Carbon Project ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a> ; commerce des panneaux et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab) ; frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+    <p>Sources : <a href="https://ourworldindata.org/energy">Our World in Data</a>, d'après l'Energy Institute (2026), Smil (2017), Ember et le Global Carbon Project ; électricité : <a href="https://ember-energy.org/data/yearly-electricity-data/">Ember</a> ; PIB : <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">Banque mondiale</a> ; commerce des panneaux et des batteries : <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a> (Harvard Growth Lab) ; minéraux : <a href="https://www.iea.org/data-and-statistics/data-product/critical-minerals-dataset">Agence internationale de l'énergie</a> ; frontières : <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
   </footer>
 </body>
 </html>

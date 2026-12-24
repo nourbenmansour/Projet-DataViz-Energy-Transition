@@ -1,5 +1,28 @@
+# Fichiers personnels : ils restent sur l'ordinateur de chacun
+perso/
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
 # Données brutes : à régénérer avec scripts/telecharger_donnees.py
 data/raw/
 data/*.xlsx
-~$*
+
+# Python
 __pycache__/
+*.pyc
+.venv/
+
+# Éditeurs, système et fichiers temporaires
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.log
+
+# Clés d'API : jamais dans ce dépôt, qui est public
+.env
+.env.*

@@ -172,11 +172,4 @@ export function creerFiche({ annees, fiches }) {
     largeur = grille.node().clientWidth;
     dessiner(false);
   }).observe(grille.node());
-  // Les courbes se dessinent la première fois que la fiche apparaît.
-  const premiereVue = new IntersectionObserver((entrees) => {
-    if (!entrees.some((e) => e.isIntersecting)) return;
-    premiereVue.disconnect();
-    dessiner(true);
-  }, { threshold: 0.3 });
-  premiereVue.observe(grille.node());
 }
